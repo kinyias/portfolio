@@ -50,17 +50,17 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
             </div>
 
             <!-- Clean Un-badged Image Viewport with Inner Parallax -->
-            <div class="card-media-box relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-900 border border-black/10 dark:border-white/10 shadow-[0_18px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+            <div class="card-media-box relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-900 border border-black/10 dark:border-white/10 shadow-[0_18px_40px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-[border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-blue-600/35 dark:group-hover:border-sky-400/35 group-hover:shadow-[0_26px_60px_-14px_rgba(37,99,235,0.22)] dark:group-hover:shadow-[0_28px_64px_-12px_rgba(0,0,0,0.75)]">
               <Image
                 src={project.image}
                 alt={project.title}
-                width={900}
-                height={560}
-                quality={85}
-                class="card-img-parallax absolute inset-y-0 -left-[18%] w-[136%] h-full object-cover object-center select-none pointer-events-none will-change-transform transition-transform duration-700 group-hover:scale-105"
+                width={1280}
+                height={800}
+                quality={92}
+                class="card-img-parallax absolute inset-y-0 -left-[8%] w-[116%] max-w-none h-full object-cover object-center select-none pointer-events-none will-change-transform"
                 loading="eager"
               />
-              <div class="card-glare absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300"></div>
+              <div class="card-glare absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500 ease-out"></div>
             </div>
 
             <!-- Project Meta & Metrics Strip (outside image) -->
@@ -741,6 +741,18 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
       if (cursorCore) cursorCore.style.opacity = op;
     };
 
+    // Pre-cached per-card hover/focus lerp states (zero DOM queries inside rAF)
+    let hoveredItem: HTMLElement | null = null;
+    let cruiseSpeed = 0.65;
+    const itemStates = Array.from(items).map((item) => ({
+      item,
+      realIndex: parseInt(item.dataset.realIndex || '1', 10),
+      skewWrapper: item.querySelector('.card-skew-wrapper') as HTMLElement | null,
+      img: item.querySelector('.card-img-parallax') as HTMLElement | null,
+      hoverVal: 0,
+      dimVal: 1,
+    }));
+
     function renderLoop(now: number) {
       const dt = Math.min(Math.max(now - lastFrameTime, 1), 50) * 0.001;
       lastFrameTime = now;
@@ -769,12 +781,12 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
         }
       }
 
+      const targetCruise = !isDragging && !isHoveringCard && !isModalOpen ? 0.65 : 0;
+      cruiseSpeed += (targetCruise - cruiseSpeed) * (1 - Math.exp(-6 * dt));
+      targetX -= cruiseSpeed * (dt * 60);
+
       currentX += (targetX - currentX) * 0.082;
       velocity = targetX - currentX;
-
-      if (!isDragging && !isHoveringCard && !isModalOpen) {
-        targetX -= 0.65;
-      }
 
       const targetSkew = Math.max(Math.min(-velocity * 0.038, 12), -12);
       currentSkew += (targetSkew - currentSkew) * 0.12;
@@ -785,11 +797,15 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
       const viewportCenter = viewportWidth / 2;
       const wrapMin = -singleItemDistance * 1.5;
       const wrapMax = totalTrackWidth - singleItemDistance * 1.5;
+      const hoverFactor = 1 - Math.exp(-9 * dt);
+      const dimFactor = 1 - Math.exp(-8 * dt);
+      const hasHovered = Boolean(hoveredItem && !isDragging && !isModalOpen);
 
       let closestItemIndex = 1;
       let minDistanceToCenter = Infinity;
 
-      items.forEach((item, idx) => {
+      for (let idx = 0; idx < itemStates.length; idx++) {
+        const state = itemStates[idx];
         const rawX = idx * singleItemDistance + currentX;
         const wrappedX = wrapCoord(rawX, wrapMin, wrapMax);
         const cardCenter = wrappedX + itemWidth / 2;
@@ -797,21 +813,28 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
 
         if (distFromCenter < minDistanceToCenter) {
           minDistanceToCenter = distFromCenter;
-          closestItemIndex = parseInt(item.dataset.realIndex || '1', 10);
+          closestItemIndex = state.realIndex;
         }
 
-        item.style.transform = `translate3d(${wrappedX}px, 0, 0)`;
-        const skewWrapper = item.querySelector('.card-skew-wrapper') as HTMLElement;
-        if (skewWrapper) {
-          skewWrapper.style.transform = `skewX(${currentSkew}deg) scale(${currentScale})`;
+        const isThisHovered = hasHovered && state.item === hoveredItem;
+        state.hoverVal += ((isThisHovered ? 1 : 0) - state.hoverVal) * hoverFactor;
+        state.dimVal += ((hasHovered && !isThisHovered ? 0.74 : 1) - state.dimVal) * dimFactor;
+
+        state.item.style.transform = `translate3d(${wrappedX.toFixed(2)}px, 0, 0)`;
+
+        if (state.skewWrapper) {
+          const liftY = -state.hoverVal * 7;
+          const cardScale = currentScale + state.hoverVal * 0.018;
+          state.skewWrapper.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) skewX(${currentSkew.toFixed(2)}deg) scale(${cardScale.toFixed(4)})`;
+          state.skewWrapper.style.opacity = state.dimVal.toFixed(3);
         }
 
-        const img = item.querySelector('.card-img-parallax') as HTMLElement;
-        if (img) {
+        if (state.img) {
           const norm = (cardCenter - viewportCenter) / (viewportWidth / 2);
-          img.style.transform = `translate3d(${-norm * 14}%, 0, 0) scale(1.15)`;
+          const imgScale = 1.02 + state.hoverVal * 0.055;
+          state.img.style.transform = `translate3d(${(-norm * 6).toFixed(2)}%, 0, 0) scale(${imgScale.toFixed(4)})`;
         }
-      });
+      }
 
       if (hudCurrentIndex) {
         const formatted = closestItemIndex < 10 ? `0${closestItemIndex}` : `${closestItemIndex}`;
@@ -1057,6 +1080,7 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
 
       item.addEventListener('mouseenter', () => {
         isHoveringCard = true;
+        hoveredItem = item;
         if (!isModalOpen) {
           if (cursorText) cursorText.textContent = 'VIEW';
           cursorLayer?.classList.add('is-labeled', 'is-view');
@@ -1065,7 +1089,10 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
       });
 
       item.addEventListener('mouseleave', () => {
-        isHoveringCard = false;
+        if (hoveredItem === item) {
+          hoveredItem = null;
+          isHoveringCard = false;
+        }
         if (!isModalOpen) {
           if (cursorText) cursorText.textContent = 'DRAG';
           cursorLayer?.classList.remove('is-view');
