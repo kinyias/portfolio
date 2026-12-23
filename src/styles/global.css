@@ -40,7 +40,7 @@
     html {
       scroll-behavior: auto !important;
     }
-    *,
+    *:not(.hero-gradient-wave),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;

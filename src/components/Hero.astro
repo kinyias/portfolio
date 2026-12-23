@@ -28,14 +28,14 @@ const translatePath = useTranslatedPath(lang);
         <span>{t('hero.badge')}</span>
       </div>
 
-      <!-- 2. Main Display Headline (max 2 lines on desktop, locked Electric Blue accent) -->
+      <!-- 2. Main Display Headline (max 2 lines on desktop, Electric Blue gradient wave) -->
       <h1
         class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-slate-900 dark:text-slate-100 mb-5"
       >
-        <span>{t('hero.rolePrimary')}</span>
+        <span class="hero-gradient-wave hero-gradient-primary">{t('hero.rolePrimary')}</span>
         <span class="text-slate-400 dark:text-slate-500 font-light mx-1.5">&amp;</span>
         <br class="hidden sm:inline" />
-        <span class="text-blue-600 dark:text-blue-400">{t('hero.roleSecondary')}</span>
+        <span class="hero-gradient-wave hero-gradient-accent">{t('hero.roleSecondary')}</span>
       </h1>
 
       <!-- 3. Subtext (max 20 words, max 3 lines) -->
@@ -68,6 +68,73 @@ const translatePath = useTranslatedPath(lang);
 </section>
 
 <style>
+  .hero-gradient-wave {
+    background-size: 200% 100%;
+    background-repeat: repeat-x;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-block: 0.06em;
+    margin-block: -0.06em;
+    animation: hero-gradient-wave 1.2s linear infinite;
+    will-change: background-position;
+  }
+
+  .hero-gradient-primary {
+    background-image: linear-gradient(
+      90deg,
+      #0f172a 0%,
+      #334155 25%,
+      #64748b 50%,
+      #334155 75%,
+      #0f172a 100%
+    );
+  }
+
+  :global(.dark) .hero-gradient-primary {
+    background-image: linear-gradient(
+      90deg,
+      #cbd5e1 0%,
+      #f8fafc 25%,
+      #94a3b8 50%,
+      #f8fafc 75%,
+      #cbd5e1 100%
+    );
+  }
+
+  .hero-gradient-accent {
+    background-image: linear-gradient(
+      90deg,
+      #2563eb 0%,
+      #0891b2 33%,
+      #7c3aed 66%,
+      #2563eb 100%
+    );
+    animation-delay: -0.8s;
+  }
+
+  :global(.dark) .hero-gradient-accent {
+    background-image: linear-gradient(
+      90deg,
+      #38bdf8 0%,
+      #60a5fa 33%,
+      #c084fc 66%,
+      #38bdf8 100%
+    );
+  }
+
+  @keyframes hero-gradient-wave {
+    0% {
+      background-position: 200% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
   .island-cta-primary {
     display: inline-flex;
     align-items: center;
