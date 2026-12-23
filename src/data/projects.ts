@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import replyEaseImg from '../assets/images/projects/reply-ease-ai.png';
-import spatialImg from '../assets/images/projects/spatial-3d.jpg';
+import paselSubImg from '../assets/images/projects/paselsub.png';
 import hyperflowImg from '../assets/images/projects/hyperflow.jpg';
 import aiAgentImg from '../assets/images/projects/ai-orchestrator.jpg';
 import zenithImg from '../assets/images/projects/zenith-audio.jpg';
@@ -61,34 +61,36 @@ export const projectsData: ProjectItem[] = [
     }
   },
   {
-    id: 'studio-nova-3d',
+    id: 'paselsub',
     num: '02',
-    title: 'Studio Nova 3D',
-    category: 'WebGL & Spatial Experience',
-    year: '2025',
+    title: 'PaselSub',
+    category: 'AI Media & Desktop Studio',
+    year: '2026',
     tagline: {
-      en: 'Interactive WebGL Spatial Experience & Polyhedral Shaders',
-      vi: 'Trải nghiệm không gian 3D tương tác & Shader đa diện khúc xạ'
+      en: 'Automated AI Subtitle, Translation & Video Dubbing Studio',
+      vi: 'Studio Phụ đề, Dịch thuật AI & Lồng tiếng Video Tự động'
     },
     description: {
-      en: 'A high-concept 3D digital art exhibition created with Three.js and custom GLSL chromatic dispersion shaders. Features physics-driven floating polyhedrons reacting to pointer gravity and GSAP ScrollTrigger.',
-      vi: 'Triển lãm nghệ thuật số 3D ý niệm phát triển bằng Three.js và shader khúc xạ tán sắc ánh sáng GLSL. Các khối đa diện lơ lửng phản hồi trọng lực con trỏ và đồng bộ mượt mà cùng GSAP ScrollTrigger.'
+      en: 'Full-stack desktop/web application powered by Python FastAPI and React 19 automating the entire video localization workflow: multi-engine ASR & RapidOCR subtitle scanning, speaker diarization, context-aware AI translation, multi-provider TTS dubbing with timing alignment, and FFmpeg video export.',
+      vi: 'Ứng dụng desktop/web xây dựng bằng Python FastAPI và React 19 tự động hóa toàn bộ quy trình làm phụ đề và lồng tiếng video: ASR đa nguồn & quét phụ đề cứng OCR, phân tách người nói, dịch thuật AI theo ngữ cảnh, tạo giọng đọc TTS khớp timing và xuất video bằng FFmpeg.'
     },
-    image: spatialImg,
-    tags: ['Three.js', 'GLSL Shaders', 'GSAP ScrollTrigger', 'Astro', 'WebGL'],
-    metrics: 'Solid 60 FPS • Real-time PBR Caustics',
-    demoUrl: 'https://github.com/kinyias',
-    githubUrl: 'https://github.com/kinyias',
+    image: paselSubImg,
+    tags: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'FFmpeg', 'Whisper ASR', 'Tailwind 4'],
+    metrics: 'Multi-Engine ASR/TTS • Real-time WebSocket',
+    demoUrl: 'https://github.com/kinyias/PaselSub',
+    githubUrl: 'https://github.com/kinyias/PaselSub',
     highlights: {
       en: [
-        'Custom chromatic dispersion glass shader with internal light bouncing',
-        'Rigid-body inertia physics coupled with GSAP scroll timeline',
-        'Adaptive device GPU tier detection with automatic LOD downscaling'
+        'Multi-source ASR (BCut, CapCut, Groq Whisper, local Whisper Turbo) and RapidOCR / Vision AI hard-sub scanning',
+        'Context-aware AI translation (Gemini, OpenAI, DeepSeek, Groq, Grok) with Glossary, cast analysis & polish pass',
+        'Rich TTS dubbing (Edge TTS, ElevenLabs, MiniMax, FPT.AI, Vbee, local VieNeu-TTS) with natural flow timing alignment',
+        'Visual timeline editor, subtitle QC, blur overlay preview, Batch Mode & styled SRT/VTT/ASS/FFmpeg export'
       ],
       vi: [
-        'Shader thủy tinh tán sắc quang phổ tùy chỉnh với phản xạ ánh sáng nội khối',
-        'Vật lý quán tính liên kết trực tiếp với dòng thời gian cuộn GSAP',
-        'Tự động nhận diện cấp độ GPU thiết bị để điều chỉnh mức độ chi tiết LOD'
+        'Nhận dạng giọng nói (ASR) đa nguồn (BCut, CapCut, Groq Whisper, Whisper Turbo local) & quét phụ đề cứng bằng RapidOCR / Vision AI',
+        'Dịch thuật AI theo ngữ cảnh (Gemini, OpenAI, DeepSeek, Groq, Grok) hỗ trợ Glossary, phân tích nhân vật & pass làm mượt',
+        'Lồng tiếng TTS phong phú (Edge TTS, ElevenLabs, MiniMax, FPT.AI, Vbee, VieNeu-TTS local) khớp timing tự nhiên',
+        'Trình biên tập timeline trực quan, kiểm tra chất lượng phụ đề, làm mờ sub cứng, Batch Mode & xuất SRT/VTT/ASS/FFmpeg'
       ]
     }
   },
