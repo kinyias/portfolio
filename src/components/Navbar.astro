@@ -1,6 +1,7 @@
 ---
 import LanguagePicker from './LanguagePicker.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import WaveToggle from './WaveToggle.astro';
 import { getLangFromUrl, getCleanPath, useTranslations, useTranslatedPath, type Lang } from '../i18n/utils';
 
 interface Props {
@@ -89,6 +90,7 @@ function isActive(key: string): boolean {
         </>
       )}
 
+      <WaveToggle />
       <ThemeToggle />
       <span class="w-px h-3.5 bg-black/10 dark:bg-white/10" aria-hidden="true"></span>
       <LanguagePicker />

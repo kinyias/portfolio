@@ -1,0 +1,271 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const isVi = lang === 'vi';
+---
+
+<div class="wave-toggle-wrap relative inline-flex items-center">
+  <button
+    type="button"
+    id="wave-bg-toggle"
+    class="wave-toggle-btn"
+    data-label-on={isVi ? 'Tắt sóng nền 0/1' : 'Disable background wave'}
+    data-label-off={isVi ? 'Bật sóng nền 0/1' : 'Enable background wave'}
+    title={isVi ? 'Tắt sóng nền 0/1' : 'Disable background wave'}
+    aria-label={isVi ? 'Tắt sóng nền 0/1' : 'Disable background wave'}
+    aria-pressed="true"
+  >
+    <!-- Wave On Icon -->
+    <svg
+      class="wave-icon icon-wave-on"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"></path>
+    </svg>
+
+    <!-- Wave Off Icon -->
+    <svg
+      class="wave-icon icon-wave-off"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 12h20"></path>
+      <path d="m4 4 16 16"></path>
+    </svg>
+  </button>
+
+  <!-- One-time onboarding hint bubble -->
+  <div
+    id="wave-hint-bubble"
+    role="status"
+    aria-live="polite"
+    class="wave-hint-bubble"
+    hidden
+  >
+    <span class="wave-hint-arrow" aria-hidden="true"></span>
+    <span class="wave-hint-text">
+      {isVi ? 'Bấm để tắt sóng nền nếu máy yếu' : 'Click to turn off wave bg'}
+    </span>
+  </div>
+</div>
+
+<style>
+  .wave-toggle-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    cursor: pointer;
+    overflow: hidden;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  :global(.dark) .wave-toggle-btn {
+    color: #60a5fa;
+  }
+
+  :global(html[data-binary-wave='off']) .wave-toggle-btn {
+    color: var(--text-muted);
+  }
+
+  .wave-toggle-btn:hover {
+    background: rgba(148, 163, 184, 0.15);
+  }
+
+  .wave-toggle-btn:active {
+    transform: scale(0.92);
+  }
+
+  .wave-icon {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  }
+
+  /* ON state */
+  .icon-wave-on {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .icon-wave-off {
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+
+  /* OFF state */
+  :global(html[data-binary-wave='off']) .icon-wave-on {
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+
+  :global(html[data-binary-wave='off']) .icon-wave-off {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .wave-hint-bubble {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 60;
+    padding: 6px 10px;
+    border-radius: 9999px;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.45);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    opacity: 0;
+    transform: translate3d(-50%, -6px, 0) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.dark) .wave-hint-bubble {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  .wave-hint-bubble.is-visible {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+
+  .wave-hint-arrow {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  :global(.dark) .wave-hint-arrow {
+    border-top-color: rgba(15, 23, 42, 0.12);
+    border-left-color: rgba(15, 23, 42, 0.12);
+  }
+
+  @media (max-width: 640px) {
+    .wave-hint-bubble {
+      left: auto;
+      right: -6px;
+      transform: translate3d(0, -6px, 0) scale(0.96);
+    }
+
+    .wave-hint-bubble.is-visible {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .wave-hint-arrow {
+      left: auto;
+      right: 17px;
+      transform: rotate(45deg);
+    }
+  }
+</style>
+
+<script>
+  function setupWaveToggle() {
+    const btn = document.getElementById('wave-bg-toggle');
+    if (!btn || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+
+    const labelOn = btn.dataset.labelOn || 'Disable background wave';
+    const labelOff = btn.dataset.labelOff || 'Enable background wave';
+
+    function isWaveEnabled(): boolean {
+      return document.documentElement.getAttribute('data-binary-wave') !== 'off';
+    }
+
+    function applyState(enabled: boolean, broadcast = false) {
+      document.documentElement.setAttribute('data-binary-wave', enabled ? 'on' : 'off');
+      localStorage.setItem('binary-wave', enabled ? 'on' : 'off');
+      btn?.setAttribute('aria-pressed', String(enabled));
+      const label = enabled ? labelOn : labelOff;
+      btn?.setAttribute('aria-label', label);
+      btn?.setAttribute('title', label);
+      if (broadcast) {
+        window.dispatchEvent(new CustomEvent('binary-wave-change', { detail: { enabled } }));
+      }
+    }
+
+    const HINT_KEY = 'binary-wave-hint-seen';
+    const hint = document.getElementById('wave-hint-bubble');
+    let showTimer = 0;
+    let hideTimer = 0;
+
+    function dismissHint() {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+      localStorage.setItem(HINT_KEY, '1');
+      if (!hint) return;
+      hint.classList.remove('is-visible');
+      window.setTimeout(() => {
+        if (!hint.classList.contains('is-visible')) {
+          hint.hidden = true;
+        }
+      }, 300);
+    }
+
+    applyState(localStorage.getItem('binary-wave') !== 'off', false);
+
+    btn.addEventListener('click', () => {
+      dismissHint();
+      applyState(!isWaveEnabled(), true);
+    });
+
+    if (hint && localStorage.getItem(HINT_KEY) !== '1') {
+      hint.addEventListener('click', dismissHint);
+      showTimer = window.setTimeout(() => {
+        hint.hidden = false;
+        requestAnimationFrame(() => {
+          hint.classList.add('is-visible');
+        });
+        hideTimer = window.setTimeout(dismissHint, 5000);
+      }, 800);
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'binary-wave') {
+        applyState(e.newValue !== 'off', true);
+      }
+    });
+  }
+
+  setupWaveToggle();
+  document.addEventListener('astro:page-load', setupWaveToggle);
+</script>

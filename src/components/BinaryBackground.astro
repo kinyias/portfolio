@@ -174,8 +174,29 @@ const {
     let frameCount = 0;
     let lastDrawTime = 0;
 
+    let isEnabled =
+      localStorage.getItem("binary-wave") !== "off" &&
+      document.documentElement.getAttribute("data-binary-wave") !== "off";
+    let listenersAttached = false;
+
+    function attachListeners() {
+      if (listenersAttached) return;
+      listenersAttached = true;
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      window.addEventListener("pointermove", onMouseMove, { passive: true });
+      window.addEventListener("mousedown", onMouseDown, { passive: true });
+    }
+
+    function detachListeners() {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("pointermove", onMouseMove);
+      window.removeEventListener("mousedown", onMouseDown);
+    }
+
     function ensureRunning() {
-      if (!isRunning && !document.hidden) {
+      if (isEnabled && !isRunning && !document.hidden) {
         isRunning = true;
         lastDrawTime = 0;
         gsap.ticker.add(render);
@@ -189,8 +210,22 @@ const {
       }
     }
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    function applyWaveEnabled(nextEnabled: boolean) {
+      isEnabled = nextEnabled;
+      if (isEnabled) {
+        root.style.display = "";
+        attachListeners();
+        resizeCanvas();
+        mouse.lastMoveTime = performance.now();
+        forceRedraw = true;
+        ensureRunning();
+      } else {
+        stopRunning();
+        detachListeners();
+        ctx.clearRect(0, 0, width, height);
+        root.style.display = "none";
+      }
+    }
 
     // Track mouse coordinates across all event types
     const onMouseMove = (e: MouseEvent | PointerEvent) => {
@@ -243,8 +278,12 @@ const {
       });
     };
 
-    window.addEventListener("pointermove", onMouseMove, { passive: true });
-    window.addEventListener("mousedown", onMouseDown, { passive: true });
+    const onWaveToggleChange = (e: Event) => {
+      const detail = (e as CustomEvent<{ enabled: boolean }>).detail;
+      applyWaveEnabled(detail ? detail.enabled : document.documentElement.getAttribute("data-binary-wave") !== "off");
+    };
+
+    window.addEventListener("binary-wave-change", onWaveToggleChange);
 
     // Render loop powered by GSAP ticker: active on interaction, auto-sleeps after 3s idle (0% GPU)
     function render(_time: number, deltaTime: number) {
@@ -384,12 +423,12 @@ const {
       }
     };
 
-    ensureRunning();
+    applyWaveEnabled(isEnabled);
 
     const onVisibilityChange = () => {
       if (document.hidden) {
         stopRunning();
-      } else {
+      } else if (isEnabled) {
         mouse.lastMoveTime = performance.now();
         forceRedraw = true;
         ensureRunning();
@@ -401,9 +440,8 @@ const {
       "astro:before-swap",
       () => {
         stopRunning();
-        window.removeEventListener("resize", resizeCanvas);
-        window.removeEventListener("pointermove", onMouseMove);
-        window.removeEventListener("mousedown", onMouseDown);
+        detachListeners();
+        window.removeEventListener("binary-wave-change", onWaveToggleChange);
         document.removeEventListener("visibilitychange", onVisibilityChange);
         themeObserver.disconnect();
       },
@@ -431,6 +469,10 @@ const {
     user-select: none;
     touch-action: none;
     overflow: hidden;
+  }
+
+  :global(html[data-binary-wave="off"]) .binary-bg-root {
+    display: none;
   }
 
   .binary-canvas-element {

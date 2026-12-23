@@ -61,6 +61,9 @@ const lang = getLangFromUrl(Astro.url);
         document.documentElement.classList.toggle('dark', isDark);
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+        const wavePref = localStorage.getItem('binary-wave') === 'off' ? 'off' : 'on';
+        document.documentElement.setAttribute('data-binary-wave', wavePref);
       })();
     </script>
   </head>
