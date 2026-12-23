@@ -40,9 +40,9 @@
     html {
       scroll-behavior: auto !important;
     }
-    *:not(.hero-gradient-wave),
-    *::before,
-    *::after {
+    *:not(.hero-gradient-wave, .project-card, .project-media-zoom, .project-media-sheen, .project-arrow-right, .project-arrow-up),
+    *:not(.project-card)::before,
+    *:not(.project-card)::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;

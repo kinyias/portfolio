@@ -30,14 +30,14 @@ const secondaryProjects = featuredProjects.slice(1, 3);
 
   <!-- Lead Asymmetric Editorial Project -->
   {leadProject && (
-    <article class="group/card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center p-4 sm:p-6 rounded-2xl bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-blue-600/35 dark:hover:border-blue-400/35 hover:shadow-[0_22px_50px_-18px_rgba(37,99,235,0.16)] dark:hover:shadow-[0_24px_55px_-16px_rgba(0,0,0,0.6)]">
+    <article class="project-card group/card relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center p-4 sm:p-6 rounded-2xl bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10">
       <a
         href={translatePath(`/projects?project=${leadProject.id}`)}
         data-scroll-float
         data-cursor="VIEW"
-        class="lg:col-span-7 block rounded-2xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-900 border border-black/5 dark:border-white/10 will-change-transform"
+        class="project-media-frame relative z-10 lg:col-span-7 block rounded-xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-900 border border-black/5 dark:border-white/10 will-change-transform"
       >
-        <div class="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.04]">
+        <div class="project-media-zoom w-full h-full">
           <Image
             src={leadProject.image}
             alt={leadProject.title}
@@ -48,9 +48,10 @@ const secondaryProjects = featuredProjects.slice(1, 3);
             class="w-full h-full object-cover will-change-transform"
           />
         </div>
+        <span class="project-media-sheen" aria-hidden="true"></span>
       </a>
 
-      <div class="lg:col-span-5 flex flex-col justify-center space-y-4">
+      <div class="relative z-10 lg:col-span-5 flex flex-col justify-center space-y-4">
         <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
           {leadProject.category} · {leadProject.year}
         </p>
@@ -58,7 +59,7 @@ const secondaryProjects = featuredProjects.slice(1, 3);
         <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           <a
             href={translatePath(`/projects?project=${leadProject.id}`)}
-            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            class="transition-colors duration-300 group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400"
           >
             {leadProject.title}
           </a>
@@ -92,28 +93,28 @@ const secondaryProjects = featuredProjects.slice(1, 3);
         <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold">
           <a
             href={translatePath(`/projects?project=${leadProject.id}`)}
-            class="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+            class="project-link group/link inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
           >
             <span>{t('home.caseStudy')}</span>
-            <span aria-hidden="true">→</span>
+            <span class="project-arrow-right" aria-hidden="true">→</span>
           </a>
           <a
             href={leadProject.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+            class="project-link group/link inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 whitespace-nowrap"
           >
             <span>{t('home.liveDemo')}</span>
-            <span aria-hidden="true">↗</span>
+            <span class="project-arrow-up" aria-hidden="true">↗</span>
           </a>
           <a
             href={leadProject.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+            class="project-link group/link inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 whitespace-nowrap"
           >
             <span>{t('home.sourceCode')}</span>
-            <span aria-hidden="true">↗</span>
+            <span class="project-arrow-up" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -124,14 +125,14 @@ const secondaryProjects = featuredProjects.slice(1, 3);
   {secondaryProjects.length > 0 && (
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
       {secondaryProjects.map((project) => (
-        <article class="group/card flex flex-col h-full p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-blue-600/35 dark:hover:border-blue-400/35 hover:shadow-[0_22px_50px_-18px_rgba(37,99,235,0.16)] dark:hover:shadow-[0_24px_55px_-16px_rgba(0,0,0,0.6)]">
+        <article class="project-card group/card relative flex flex-col h-full p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10">
           <a
             href={translatePath(`/projects?project=${project.id}`)}
             data-scroll-float
             data-cursor="VIEW"
-            class="block rounded-2xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-900 border border-black/5 dark:border-white/10 mb-5 will-change-transform"
+            class="project-media-frame relative z-10 block rounded-xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-900 border border-black/5 dark:border-white/10 mb-5 will-change-transform"
           >
-            <div class="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[1.04]">
+            <div class="project-media-zoom w-full h-full">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -142,26 +143,27 @@ const secondaryProjects = featuredProjects.slice(1, 3);
                 class="w-full h-full object-cover will-change-transform"
               />
             </div>
+            <span class="project-media-sheen" aria-hidden="true"></span>
           </a>
 
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
+          <p class="relative z-10 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
             {project.category} · {project.year}
           </p>
 
-          <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-2">
+          <h3 class="relative z-10 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mb-2">
             <a
               href={translatePath(`/projects?project=${project.id}`)}
-              class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              class="transition-colors duration-300 group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400"
             >
               {project.title}
             </a>
           </h3>
 
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">
+          <p class="relative z-10 text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">
             {project.tagline[lang]}
           </p>
 
-          <div class="flex flex-wrap gap-1.5 mb-4">
+          <div class="relative z-10 flex flex-wrap gap-1.5 mb-4">
             {project.tags.slice(0, 4).map((tag) => {
               const icon = getTechIcon(tag);
               return (
@@ -182,22 +184,22 @@ const secondaryProjects = featuredProjects.slice(1, 3);
             })}
           </div>
 
-          <div class="flex flex-wrap items-center gap-4 pt-3 mt-auto border-t border-black/5 dark:border-white/10 text-xs font-semibold">
+          <div class="relative z-10 flex flex-wrap items-center gap-4 pt-3 mt-auto border-t border-black/5 dark:border-white/10 text-xs font-semibold">
             <a
               href={translatePath(`/projects?project=${project.id}`)}
-              class="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+              class="project-link group/link inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
             >
               <span>{t('home.caseStudy')}</span>
-              <span aria-hidden="true">→</span>
+              <span class="project-arrow-right" aria-hidden="true">→</span>
             </a>
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+              class="project-link group/link inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200 whitespace-nowrap"
             >
               <span>{t('home.sourceCode')}</span>
-              <span aria-hidden="true">↗</span>
+              <span class="project-arrow-up" aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -208,10 +210,169 @@ const secondaryProjects = featuredProjects.slice(1, 3);
   <div>
     <a
       href={translatePath('/projects')}
-      class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+      class="group/all inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
     >
       <span>{t('home.viewAllProjects')}</span>
-      <span aria-hidden="true">→</span>
+      <span class="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/all:translate-x-1" aria-hidden="true">→</span>
     </a>
   </div>
 </section>
+
+<style>
+  .project-card {
+    isolation: isolate;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Pre-rendered hover elevation shadow & border ring (opacity-only, zero blur repaint) */
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 0;
+    border: 1px solid rgba(37, 99, 235, 0.32);
+    box-shadow:
+      0 22px 48px -18px rgba(37, 99, 235, 0.16),
+      0 8px 20px -12px rgba(15, 23, 42, 0.1);
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+  }
+
+  :global(.dark) .project-card::before {
+    border-color: rgba(96, 165, 250, 0.34);
+    box-shadow:
+      0 24px 56px -18px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(96, 165, 250, 0.08);
+  }
+
+  /* Restrained pointer-tracked surface spotlight (opacity-only transition) */
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(37, 99, 235, 0.075),
+      transparent 65%
+    );
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+  }
+
+  :global(.dark) .project-card::after {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(96, 165, 250, 0.1),
+      transparent 65%
+    );
+  }
+
+  .project-card:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .project-card:hover::before,
+  .project-card:hover::after {
+    opacity: 1;
+  }
+
+  .project-card:active {
+    transform: translate3d(0, -1px, 0) scale(0.992);
+    transition-duration: 0.14s;
+  }
+
+  .project-media-frame {
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+
+  /* Dedicated GPU zoom layer isolated from scroll parallax transform */
+  .project-media-zoom {
+    transform: translate3d(0, 0, 0) scale(1);
+    transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .project-card:hover .project-media-zoom {
+    transform: translate3d(0, 0, 0) scale(1.035);
+  }
+
+  .project-media-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(15, 23, 42, 0.12) 100%
+    );
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.dark) .project-media-sheen {
+    background: linear-gradient(
+      125deg,
+      rgba(96, 165, 250, 0.12) 0%,
+      rgba(255, 255, 255, 0) 48%,
+      rgba(0, 0, 0, 0.2) 100%
+    );
+  }
+
+  .project-card:hover .project-media-sheen {
+    opacity: 1;
+  }
+
+  .project-arrow-right,
+  .project-arrow-up {
+    display: inline-block;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-link:hover .project-arrow-right {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  .project-link:hover .project-arrow-up {
+    transform: translate3d(2px, -2px, 0);
+  }
+</style>
+
+<script>
+  function initProjectCardSpotlight() {
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
+    cards.forEach((card) => {
+      if (card.dataset.spotlightReady === 'true') return;
+      card.dataset.spotlightReady = 'true';
+
+      card.addEventListener(
+        'pointermove',
+        (e: PointerEvent) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--spot-x', `${x}px`);
+          card.style.setProperty('--spot-y', `${y}px`);
+        },
+        { passive: true },
+      );
+    });
+  }
+
+  initProjectCardSpotlight();
+  document.addEventListener('astro:page-load', initProjectCardSpotlight);
+</script>
