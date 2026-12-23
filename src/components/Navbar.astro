@@ -7,14 +7,12 @@ import { getLangFromUrl, getCleanPath, useTranslations, useTranslatedPath, type 
 interface Props {
   lang?: Lang;
   alternateUrl?: string | null;
-  alternateLang?: Lang;
   compact?: boolean;
 }
 
 const {
   lang: propLang,
   alternateUrl = null,
-  alternateLang,
   compact = false,
 } = Astro.props;
 
@@ -77,23 +75,11 @@ function isActive(key: string): boolean {
 
     <!-- Utility Controls -->
     <div class="flex items-center gap-1 shrink-0">
-      {alternateUrl && alternateLang && (
-        <>
-          <a
-            href={alternateUrl}
-            class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-600/10 dark:hover:bg-blue-400/15 transition-colors whitespace-nowrap"
-            title={alternateLang === 'vi' ? 'Đọc bản Tiếng Việt' : 'Read in English'}
-          >
-            {alternateLang.toUpperCase()}
-          </a>
-          <span class="w-px h-3.5 bg-black/10 dark:bg-white/10" aria-hidden="true"></span>
-        </>
-      )}
 
       <WaveToggle />
       <ThemeToggle />
       <span class="w-px h-3.5 bg-black/10 dark:bg-white/10" aria-hidden="true"></span>
-      <LanguagePicker />
+      <LanguagePicker alternateUrl={alternateUrl} />
 
       <!-- Mobile Menu Toggle -->
       <button

@@ -32,7 +32,6 @@ const {
 const currentLocale = Astro.currentLocale ?? 'en';
 const lang = getLangFromUrl(Astro.url);
 
-const targetLang: Lang = lang === 'en' ? 'vi' : 'en';
 let directAlternateUrl: string | null = null;
 if (alternate && alternate.slug) {
   directAlternateUrl = alternate.lang === 'vi' ? `/vi/blog/${alternate.slug}` : `/blog/${alternate.slug}`;
@@ -97,11 +96,7 @@ if (alternate && alternate.slug) {
       </div>
     )}
 
-    <Navbar
-      lang={lang}
-      alternateUrl={directAlternateUrl}
-      alternateLang={directAlternateUrl ? targetLang : undefined}
-    />
+    <Navbar lang={lang} alternateUrl={directAlternateUrl} />
 
     <main class="page-content">
       <slot />
