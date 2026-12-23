@@ -1,6 +1,6 @@
 ---
-import { useTranslations, useTranslatedPath, type Lang } from "../i18n/utils";
-import Card3DFlip from "./Card3DFlip.astro";
+import { useTranslations, useTranslatedPath, type Lang } from '../i18n/utils';
+import Card3DFlip from './Card3DFlip.astro';
 
 interface Props {
   lang: Lang;
@@ -11,111 +11,84 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 ---
 
-<section class="hero-section py-6 sm:py-12 lg:py-10">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-    <!-- Hero Text Column (Editorial Focus) -->
+<section class="hero-section pt-2 pb-10 sm:pt-6 sm:pb-12 lg:py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+    <!-- Hero Text Column (4 elements max: Status pill, Headline, Subtext, CTAs) -->
     <div class="lg:col-span-7 flex flex-col justify-center">
-      <!-- Eyebrow Badge (Status & Persona Identifier) -->
+      <!-- 1. Eyebrow Status Pill (only eyebrow on Home page) -->
       <div
-        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium tracking-wide bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 w-fit mb-5"
+        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-blue-600/10 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300 border border-blue-600/20 dark:border-blue-400/20 w-fit mb-5"
       >
-        <span class="relative flex h-2 w-2">
-          <span
-            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
-          ></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
-          ></span>
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
-        <span class="font-semibold text-slate-900 dark:text-slate-100"
-          >{t("hero.handle")}</span
-        >
-        <span class="text-slate-400 dark:text-slate-600">&bull;</span>
-        <span>{t("hero.badge")}</span>
+        <span class="font-semibold text-slate-900 dark:text-slate-100">{t('hero.handle')}</span>
+        <span class="text-slate-400 dark:text-slate-500">&bull;</span>
+        <span>{t('hero.badge')}</span>
       </div>
 
-      <!-- Main Display Title & Role Hierarchy -->
-      <div class="mb-5">
-        <p
-          class="text-lg sm:text-xl font-semibold tracking-tight text-blue-600 dark:text-blue-400 mb-2"
-        >
-          {t("hero.greeting")}
-        </p>
-        <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-slate-900 dark:text-white"
-        >
-          <span
-            class="bg-gradient-to-r from-slate-950 via-slate-800 to-blue-900 dark:from-white dark:via-slate-100 dark:to-slate-300 bg-clip-text text-transparent"
-          >
-            {t("hero.rolePrimary")}
-          </span>
-          <br class="hidden sm:inline" />
-          <span
-            class="text-slate-400 dark:text-slate-500 text-3xl sm:text-4xl lg:text-5xl font-light mx-2"
-            >&</span
-          >
-          <span
-            class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-300 dark:to-purple-300 bg-clip-text text-transparent"
-          >
-            {t("hero.roleSecondary")}
-          </span>
-        </h1>
-      </div>
-
-      <!-- Subtitle Description -->
-      <p
-        class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-xl text-pretty"
+      <!-- 2. Main Display Headline (max 2 lines on desktop, locked Electric Blue accent) -->
+      <h1
+        class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-slate-900 dark:text-slate-100 mb-5"
       >
-        {t("hero.subtitle")}
+        <span>{t('hero.rolePrimary')}</span>
+        <span class="text-slate-400 dark:text-slate-500 font-light mx-1.5">&amp;</span>
+        <br class="hidden sm:inline" />
+        <span class="text-blue-600 dark:text-blue-400">{t('hero.roleSecondary')}</span>
+      </h1>
+
+      <!-- 3. Subtext (max 20 words, max 3 lines) -->
+      <p
+        class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8 max-w-[46ch] text-pretty"
+      >
+        {t('hero.greeting')}. {t('hero.subtitle')}
       </p>
 
-      <!-- Action Buttons (Nested Island Architecture) -->
-      <div class="flex flex-wrap items-center gap-3.5 mb-10">
-        <a href={translatePath("/projects")} class="island-cta-primary group">
-          <span class="font-medium tracking-tight text-sm text-white"
-            >{t("hero.viewProjects")}</span
-          >
-          <span class="island-cta-icon-wrapper">
-            <span
-              class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              >↗</span
-            >
+      <!-- 4. Action Buttons (Single-line pill CTAs, distinct intents) -->
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={translatePath('/projects')} class="island-cta-primary group whitespace-nowrap">
+          <span class="font-semibold tracking-tight text-sm text-white">{t('hero.viewProjects')}</span>
+          <span class="island-cta-icon-wrapper" aria-hidden="true">
+            <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </span>
         </a>
 
-        <a href={translatePath("/chat")} class="island-cta-secondary">
-          <span class="font-medium tracking-tight text-sm"
-            >{t("hero.contactMe")}</span
-          >
+        <a href="#contact" class="island-cta-secondary whitespace-nowrap">
+          <span class="font-semibold tracking-tight text-sm">{t('hero.contactMe')}</span>
         </a>
       </div>
     </div>
 
     <!-- 3D Card Interactive Showcase Column -->
     <div class="lg:col-span-5 flex justify-center lg:justify-end">
-      <Card3DFlip frontTag={t("card.frontTag")} backTag={t("card.backTag")} />
+      <Card3DFlip frontTag={t('card.frontTag')} backTag={t('card.backTag')} />
     </div>
   </div>
 </section>
 
 <style>
-  /* Button-in-Button Island Architecture */
   .island-cta-primary {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.5rem 0.6rem 0.5rem 1.25rem;
+    padding: 0.45rem 0.45rem 0.45rem 1.25rem;
     border-radius: 9999px;
     background: #2563eb;
-    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
   }
 
   .island-cta-primary:hover {
     background: #1d4ed8;
-    transform: translateY(-2px);
-    box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.52);
+  }
+
+  .island-cta-primary:active {
+    transform: scale(0.98);
   }
 
   .island-cta-icon-wrapper {
@@ -125,26 +98,35 @@ const translatePath = useTranslatedPath(lang);
     width: 2rem;
     height: 2rem;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
     font-size: 0.875rem;
   }
 
   .island-cta-secondary {
     display: inline-flex;
     align-items: center;
-    padding: 0.75rem 1.5rem;
+    padding: 0.7rem 1.4rem;
     border-radius: 9999px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid rgba(15, 23, 42, 0.12);
     color: var(--text-color);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  :global(.dark) .island-cta-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.14);
   }
 
   .island-cta-secondary:hover {
-    background: rgba(148, 163, 184, 0.15);
-    border-color: rgba(148, 163, 184, 0.3);
+    background: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.35);
     transform: translateY(-1px);
+  }
+
+  .island-cta-secondary:active {
+    transform: scale(0.98);
   }
 </style>

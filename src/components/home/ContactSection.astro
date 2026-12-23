@@ -1,0 +1,100 @@
+---
+import { PROFILE_DATA } from '../../data/profile';
+import { useTranslations, useTranslatedPath, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const socials = [
+  { label: 'GitHub', href: PROFILE_DATA.github },
+  { label: 'LinkedIn', href: PROFILE_DATA.linkedin },
+  { label: 'YouTube', href: 'https://youtube.com/@kinyias' },
+  { label: 'Facebook', href: 'https://facebook.com/kinyias' },
+];
+---
+
+<section id="contact" class="home-reveal">
+  <div class="p-6 sm:p-10 rounded-2xl bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10 space-y-6">
+    <div class="space-y-2.5 max-w-[58ch]">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        {t('home.contactTitle')}
+      </h2>
+      <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        {t('home.contactSubtitle')}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        id="copy-email-btn"
+        data-cursor="COPY"
+        data-email={PROFILE_DATA.email}
+        data-label-default={t('home.copyEmail')}
+        data-label-copied={t('home.emailCopied')}
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+      >
+        <span class="font-mono">{PROFILE_DATA.email}</span>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-white/20 copy-email-status">
+          {t('home.copyEmail')}
+        </span>
+      </button>
+
+      <a
+        href={translatePath('/chat')}
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/5 dark:bg-white/5 hover:bg-blue-600/10 dark:hover:bg-blue-400/15 border border-black/10 dark:border-white/15 text-sm font-semibold text-slate-900 dark:text-slate-100 transition-colors whitespace-nowrap"
+      >
+        <span>{t('home.openChat')}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5 pt-4 border-t border-black/10 dark:border-white/10 text-xs font-mono text-slate-600 dark:text-slate-400">
+      {socials.map((s) => (
+        <a
+          href={s.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        >
+          <span>{s.label}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initCopyEmail() {
+    const btn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
+    if (!btn || btn.dataset.initialized === 'true') return;
+    btn.dataset.initialized = 'true';
+
+    const status = btn.querySelector('.copy-email-status');
+    const email = btn.dataset.email || '';
+    const defaultLabel = btn.dataset.labelDefault || 'Copy email';
+    const copiedLabel = btn.dataset.labelCopied || 'Copied';
+
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(email).then(() => {
+        if (status) status.textContent = copiedLabel;
+        btn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        setTimeout(() => {
+          if (status) status.textContent = defaultLabel;
+          btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        }, 2000);
+      });
+    });
+  }
+
+  initCopyEmail();
+  document.addEventListener('astro:page-load', initCopyEmail);
+</script>

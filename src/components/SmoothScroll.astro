@@ -1,0 +1,175 @@
+---
+// Global smooth momentum scrolling powered by Lenis, synchronized with GSAP ticker.
+// Tuned to match JesperSlider dialog inertia (lerp 0.068, wheelMultiplier 1.15),
+// with GPU image counter-parallax, subtle media float elasticity, and a minimalist Depth Rail.
+---
+
+<!-- Minimalist Right-Edge Depth Rail (Desktop xl+ only, replaces bulky scrollbar) -->
+<div
+  id="page-depth-rail"
+  aria-hidden="true"
+  class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 pointer-events-none transition-opacity duration-300 opacity-0"
+>
+  <div class="w-[2px] h-32 bg-slate-900/10 dark:bg-white/15 rounded-full relative overflow-hidden">
+    <div
+      id="page-depth-thumb"
+      class="absolute top-0 inset-x-0 h-8 bg-blue-600 dark:bg-blue-400 rounded-full will-change-transform"
+    ></div>
+  </div>
+  <span id="page-depth-pct" class="text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500">
+    00%
+  </span>
+</div>
+
+<script>
+  import Lenis from 'lenis';
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  declare global {
+    interface Window {
+      __portfolioLenis?: Lenis | null;
+      __portfolioLenisCleanup?: (() => void) | null;
+    }
+  }
+
+  function initSmoothScroll() {
+    if (window.__portfolioLenisCleanup) {
+      window.__portfolioLenisCleanup();
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      lerp: 0.068,
+      smoothWheel: true,
+      wheelMultiplier: 1.15,
+      syncTouch: false,
+      autoRaf: false,
+    });
+
+    window.__portfolioLenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const depthRail = document.getElementById('page-depth-rail');
+    const depthThumb = document.getElementById('page-depth-thumb');
+    const depthPct = document.getElementById('page-depth-pct');
+    const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-parallax]'));
+    const floatEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-float]'));
+
+    const updateRailVisibility = () => {
+      if (!depthRail) return;
+      const show = lenis.limit > 120;
+      depthRail.style.opacity = show ? '1' : '0';
+    };
+
+    updateRailVisibility();
+    window.addEventListener('resize', updateRailVisibility, { passive: true });
+
+    let smoothVel = 0;
+
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
+
+      // 1. Depth Rail progress update
+      if (depthRail && lenis.limit > 120) {
+        const progress = Math.max(0, Math.min(1, lenis.progress || 0));
+        if (depthThumb) {
+          const trackHeight = depthThumb.parentElement?.offsetHeight || 128;
+          const thumbHeight = depthThumb.offsetHeight || 32;
+          const thumbY = progress * (trackHeight - thumbHeight);
+          depthThumb.style.transform = `translate3d(0, ${thumbY}px, 0)`;
+        }
+        if (depthPct) {
+          const pct = Math.round(progress * 100);
+          depthPct.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
+        }
+      }
+
+      const vh = window.innerHeight;
+
+      // 2. GPU Image Counter-Parallax (inside overflow-hidden frames)
+      if (parallaxEls.length > 0) {
+        for (let i = 0; i < parallaxEls.length; i++) {
+          const el = parallaxEls[i];
+          const frame = el.parentElement;
+          if (!frame) continue;
+          const rect = frame.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) continue;
+
+          const center = rect.top + rect.height * 0.5;
+          const norm = Math.max(-1.2, Math.min(1.2, (center - vh * 0.5) / (vh * 0.5)));
+          const speed = parseFloat(el.dataset.scrollParallax || '8');
+          el.style.transform = `translate3d(0, ${norm * speed}%, 0) scale(1.12)`;
+        }
+      }
+
+      // 3. Subtle velocity float elasticity (media frames only, text stays razor-sharp)
+      if (floatEls.length > 0) {
+        smoothVel += ((lenis.velocity || 0) - smoothVel) * 0.12;
+        let floatY = Math.max(-6, Math.min(6, smoothVel * 0.16));
+        if (Math.abs(floatY) < 0.05) floatY = 0;
+
+        for (let i = 0; i < floatEls.length; i++) {
+          const container = floatEls[i];
+          const rect = container.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) continue;
+          container.style.transform = floatY === 0 ? 'translate3d(0, 0, 0)' : `translate3d(0, ${floatY}px, 0)`;
+        }
+      }
+    };
+
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    // Smooth anchor navigation for same-page hash links (#contact, blog TOC headings, etc.)
+    const onAnchorClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const link = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!link) return;
+
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const id = decodeURIComponent(href.slice(1));
+      const section = document.getElementById(id);
+      if (!section) return;
+
+      e.preventDefault();
+      lenis.scrollTo(section, {
+        offset: -92,
+        duration: 1.15,
+      });
+
+      if (window.location.hash !== href) {
+        window.history.pushState(null, '', href);
+      }
+    };
+
+    document.addEventListener('click', onAnchorClick);
+
+    const cleanup = () => {
+      document.removeEventListener('click', onAnchorClick);
+      window.removeEventListener('resize', updateRailVisibility);
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      if (window.__portfolioLenis === lenis) {
+        window.__portfolioLenis = null;
+      }
+      if (window.__portfolioLenisCleanup === cleanup) {
+        window.__portfolioLenisCleanup = null;
+      }
+    };
+
+    window.__portfolioLenisCleanup = cleanup;
+
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+  }
+
+  initSmoothScroll();
+  document.addEventListener('astro:page-load', initSmoothScroll);
+</script>

@@ -1,13 +1,45 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/Hero.astro';
-import LiveChatWidget from '../../components/LiveChatWidget.astro';
+import SelectedProjectsSection from '../../components/home/SelectedProjectsSection.astro';
+import ExperienceCapabilitiesSection from '../../components/home/ExperienceCapabilitiesSection.astro';
+import LatestWritingSection from '../../components/home/LatestWritingSection.astro';
+import ContactSection from '../../components/home/ContactSection.astro';
 ---
 
-<Layout 
-  title="Thái Tín Khang (kinyias) — Software Developer & Content Creator" 
-  description="Portfolio cá nhân của Thái Tín Khang (@kinyias) — Software Developer tập trung vào kiến trúc web hiện đại & Sáng tạo nội dung công nghệ."
+<Layout
+  title="Thái Tín Khang (kinyias) - Software Developer & Content Creator"
+  description="Portfolio cá nhân của Thái Tín Khang (@kinyias) - Software Developer tập trung vào kỹ thuật web hiện đại, hệ thống AI và sáng tạo nội dung công nghệ."
 >
-  <Hero lang="vi" />
-  <LiveChatWidget lang="vi" />
+  <div class="space-y-20 sm:space-y-28 pb-16 sm:pb-24">
+    <Hero lang="vi" />
+    <SelectedProjectsSection lang="vi" />
+    <ExperienceCapabilitiesSection lang="vi" />
+    <LatestWritingSection lang="vi" />
+    <ContactSection lang="vi" />
+  </div>
 </Layout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray<HTMLElement>('.home-reveal').forEach((section) => {
+      gsap.from(section, {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    });
+  }
+</script>

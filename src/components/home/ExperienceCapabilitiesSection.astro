@@ -1,0 +1,135 @@
+---
+import { PROFILE_DATA } from '../../data/profile';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const isVi = lang === 'vi';
+
+const skillById = new Map(PROFILE_DATA.skills.map((s) => [s.id, s]));
+
+const capabilityGroups = [
+  {
+    title: isVi ? 'Kỹ thuật Full-Stack' : 'Engineering & Full-Stack',
+    items: [skillById.get('languages'), skillById.get('frontend'), skillById.get('backend')].filter(Boolean),
+  },
+  {
+    title: isVi ? 'AI & Hệ thống dữ liệu' : 'AI & Data Systems',
+    items: [skillById.get('ai'), skillById.get('databases')].filter(Boolean),
+  },
+  {
+    title: isVi ? 'Cloud, Thiết kế & Quy trình' : 'Cloud, Design & Workflow',
+    items: [skillById.get('devops'), skillById.get('design'), skillById.get('soft_skills')].filter(Boolean),
+  },
+];
+---
+
+<section id="experience" class="home-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+  <!-- Left Sticky Editorial Column: Experience & Education -->
+  <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-10">
+    <div class="space-y-6">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        {t('home.experienceTitle')}
+      </h2>
+
+      <div class="space-y-6">
+        {PROFILE_DATA.experience.map((exp) => (
+          <div class="pl-4 border-l-2 border-blue-600/30 dark:border-blue-400/30 space-y-1.5">
+            <p class="text-xs font-mono font-medium text-blue-600 dark:text-blue-400">
+              {isVi ? exp.period.vi : exp.period.en}
+            </p>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 leading-snug">
+              {isVi ? exp.role.vi : exp.role.en}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              {isVi ? exp.description.vi : exp.description.en}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Education Block -->
+    <div class="pt-6 border-t border-black/10 dark:border-white/10 space-y-2">
+      <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        {t('home.educationTitle')}
+      </h3>
+      <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+        {PROFILE_DATA.education.period} · GPA {PROFILE_DATA.education.gpa}
+      </p>
+      <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+        {isVi ? PROFILE_DATA.education.degree.vi : PROFILE_DATA.education.degree.en}
+      </p>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        {isVi ? PROFILE_DATA.education.institution.vi : PROFILE_DATA.education.institution.en} ({isVi ? PROFILE_DATA.education.honors.vi : PROFILE_DATA.education.honors.en})
+      </p>
+    </div>
+  </div>
+
+  <!-- Right Column: Capability Clusters & Verified Google Certificates -->
+  <div class="lg:col-span-7 space-y-10">
+    <div class="space-y-5">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        {t('home.skillsTitle')}
+      </h2>
+
+      <div class="grid grid-cols-1 gap-4">
+        {capabilityGroups.map((group) => (
+          <div class="p-5 sm:p-6 rounded-2xl bg-white/75 dark:bg-[#111726]/75 backdrop-blur-md border border-black/10 dark:border-white/10 space-y-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+              {group.title}
+            </h3>
+            <div class="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {group.items.map((skill) => skill && (
+                <p>
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">
+                    {isVi ? skill.label.vi : skill.label.en}
+                  </span>{' '}
+                  <span>{isVi ? skill.text.vi : skill.text.en}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Verified Google Certifications -->
+    <div class="space-y-4">
+      <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        {t('home.certsTitle')}
+      </h3>
+
+      <div class="space-y-3">
+        {PROFILE_DATA.certificates.map((cert) => (
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white/75 dark:bg-[#111726]/75 backdrop-blur-md border border-black/10 dark:border-white/10">
+            <div class="space-y-1 min-w-0">
+              <p class="text-sm font-bold text-slate-900 dark:text-slate-100">
+                {cert.shortTitle}
+              </p>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                {cert.issuer} · {cert.issueDate}
+              </p>
+              <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                ID: {cert.credentialId}
+              </p>
+            </div>
+            <a
+              href={cert.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 dark:hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+            >
+              <span>{t('home.verifyCert')}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

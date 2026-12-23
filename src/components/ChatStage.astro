@@ -31,7 +31,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
 ---
 
 <div
-  class="chat-pure-root relative w-full h-[calc(100dvh-1.5rem)] sm:h-[calc(100dvh-3rem)] max-w-4xl mx-auto my-2 sm:my-4 flex flex-col text-slate-800 dark:text-slate-100 selection:bg-blue-500/20"
+  class="chat-pure-root relative w-full h-[calc(100dvh-6.5rem)] sm:h-[calc(100dvh-7.25rem)] max-w-4xl mx-auto flex flex-col text-slate-800 dark:text-slate-100 selection:bg-blue-500/20"
   data-lang={lang}
   data-api-url={apiUrl}
   data-avatar-url={avatarImg.src}
@@ -41,7 +41,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
     class="absolute inset-0 pointer-events-none overflow-hidden -z-10 rounded-3xl"
   >
     <div
-      class="absolute top-10 left-1/2 -translate-x-1/2 w-[550px] h-[300px] bg-gradient-to-tr from-blue-600/10 via-indigo-500/10 to-purple-600/10 rounded-full blur-[100px] dark:from-blue-500/15 dark:via-cyan-500/10 dark:to-purple-600/15"
+      class="absolute top-10 left-1/2 -translate-x-1/2 w-[550px] h-[300px] bg-blue-600/10 dark:bg-blue-500/12 rounded-full blur-[100px]"
     >
     </div>
   </div>
@@ -214,7 +214,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
               >
                 <span
                   class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-0.5"
-                  >💼 Work Experience:</span
+                  >💼 {isVi ? "Kinh nghiệm làm việc:" : "Work Experience:"}</span
                 >
                 <div
                   class="space-y-1 text-slate-700 dark:text-slate-300 flex-1"
@@ -240,7 +240,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
               >
                 <span
                   class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0"
-                  >🎓 Education:</span
+                  >🎓 {isVi ? "Học vấn:" : "Education:"}</span
                 >
                 <span class="text-slate-700 dark:text-slate-300">
                   <strong class="text-slate-900 dark:text-white font-medium"
@@ -302,7 +302,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
               >
                 <span
                   class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0"
-                  >✉️ Contact Email:</span
+                  >✉️ {isVi ? "Email liên hệ:" : "Contact Email:"}</span
                 >
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}

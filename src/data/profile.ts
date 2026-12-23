@@ -141,8 +141,8 @@ export const PROFILE_DATA: ProfileData = {
         en: "Backend:",
       },
       text: {
-        vi: "Node.js, Express, NestJS, FastAPI, REST API, FlaskAPI, WebSocket.",
-        en: "Node.js, Express, NestJS, FastAPI, REST API, FlaskAPI, WebSocket.",
+        vi: "Node.js, Express, NestJS, FastAPI, REST API, Flask, WebSocket.",
+        en: "Node.js, Express, NestJS, FastAPI, REST API, Flask, WebSocket.",
       },
     },
     {
@@ -185,8 +185,8 @@ export const PROFILE_DATA: ProfileData = {
         en: "Design & Editing:",
       },
       text: {
-        vi: "Photoshop, CapCut, Figma, Canva.  AI video/image editing: Google Flow, ChatGPT Image, Midejourney, SD, Seedance, Kling, Hailuo,..",
-        en: "Photoshop, CapCut, Figma, Canva. AI video/image editing: Google Flow, ChatGPT Image, Midejourney, SD, Seedance, Kling, Hailuo,...",
+        vi: "Photoshop, CapCut, Figma, Canva. AI video/image editing: Google Flow, ChatGPT Image, Midjourney, SD, Seedance, Kling, Hailuo.",
+        en: "Photoshop, CapCut, Figma, Canva. AI video/image editing: Google Flow, ChatGPT Image, Midjourney, SD, Seedance, Kling, Hailuo.",
       },
     },
     {
@@ -207,8 +207,8 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: "current",
       period: {
-        vi: "2023 – Hiện tại",
-        en: "2023 – Present",
+        vi: "2023 - Hiện tại",
+        en: "2023 - Present",
       },
       role: {
         vi: "Software Developer & Tech Content Creator",
@@ -222,8 +222,8 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: "viethas",
       period: {
-        vi: "10/2022 – 08/2023",
-        en: "10/2022 – 08/2023",
+        vi: "10/2022 - 08/2023",
+        en: "10/2022 - 08/2023",
       },
       role: {
         vi: "Front End Developer tại Viethas",
@@ -247,7 +247,7 @@ export const PROFILE_DATA: ProfileData = {
       vi: "ĐẠI HỌC CÔNG NGHỆ SÀI GÒN (STU)",
       en: "SAIGON TECHNOLOGY UNIVERSITY (STU)",
     },
-    period: "2021 – 2025",
+    period: "2021 - 2025",
     honors: {
       vi: "Tốt nghiệp loại Giỏi",
       en: "Graduated with Distinction",

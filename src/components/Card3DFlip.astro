@@ -46,13 +46,13 @@ const resolvedSocials = {
   data-initial-flipped={initialFlipped ? 'true' : 'false'}
 >
   <!-- Perspective Container -->
-  <div class="perspective-stage relative pt-8 pb-14 sm:pt-10 sm:pb-16 px-4 sm:px-6">
+  <div class="perspective-stage relative pt-4 pb-8 sm:pt-6 sm:pb-10 px-4 sm:px-6">
     
     <!-- Floating Anchor: GSAP executes levitation on this element -->
-    <div class="floating-anchor relative cursor-pointer group">
+    <div class="floating-anchor relative cursor-pointer group" data-cursor="FLIP">
       
       <!-- 3D Card Core: GSAP executes 3D tilt and 180deg flip -->
-      <div class="card-3d-core relative w-[290px] sm:w-[330px] md:w-[360px] aspect-[9/16]">
+      <div class="card-3d-core relative w-[260px] sm:w-[300px] md:w-[320px] aspect-[3/4]">
         
         <!-- ================= FRONT FACE (Double-Bezel Architecture) ================= -->
         <div class="card-face card-face-front absolute inset-0">
@@ -176,7 +176,8 @@ const resolvedSocials = {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub Profile (@kinyias)"
-          class="floating-social-item social-github pointer-events-auto absolute -left-3 sm:-left-6 md:-left-8 top-16 sm:top-20 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
+          data-cursor="OPEN"
+          class="floating-social-item social-github pointer-events-auto absolute -left-2 sm:-left-5 md:-left-7 top-12 sm:top-14 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
         >
           <!-- Ambient Glow Orb -->
           <div class="social-glow absolute -inset-1 rounded-full blur-md bg-slate-400/40 dark:bg-white/20 opacity-30 pointer-events-none transition-all duration-300"></div>
@@ -208,7 +209,8 @@ const resolvedSocials = {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn Profile"
-          class="floating-social-item social-linkedin pointer-events-auto absolute -right-3 sm:-right-6 md:-right-8 top-32 sm:top-36 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
+          data-cursor="OPEN"
+          class="floating-social-item social-linkedin pointer-events-auto absolute -right-2 sm:-right-5 md:-right-7 top-28 sm:top-32 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
         >
           <!-- Ambient Glow Orb -->
           <div class="social-glow absolute -inset-1 rounded-full blur-md bg-[#0077b5] opacity-30 pointer-events-none transition-all duration-300"></div>
@@ -240,7 +242,8 @@ const resolvedSocials = {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="YouTube Channel"
-          class="floating-social-item social-youtube pointer-events-auto absolute -left-3 sm:-left-6 md:-left-8 bottom-36 sm:bottom-40 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-full"
+          data-cursor="OPEN"
+          class="floating-social-item social-youtube pointer-events-auto absolute -left-2 sm:-left-5 md:-left-7 bottom-28 sm:bottom-32 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
         >
           <!-- Ambient Glow Orb -->
           <div class="social-glow absolute -inset-1 rounded-full blur-md bg-red-500 opacity-30 pointer-events-none transition-all duration-300"></div>
@@ -272,7 +275,8 @@ const resolvedSocials = {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook Profile"
-          class="floating-social-item social-facebook pointer-events-auto absolute -right-3 sm:-right-6 md:-right-8 bottom-20 sm:bottom-24 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
+          data-cursor="OPEN"
+          class="floating-social-item social-facebook pointer-events-auto absolute -right-2 sm:-right-5 md:-right-7 bottom-12 sm:bottom-14 z-20 group/social focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
         >
           <!-- Ambient Glow Orb -->
           <div class="social-glow absolute -inset-1 rounded-full blur-md bg-blue-500 opacity-30 pointer-events-none transition-all duration-300"></div>
@@ -398,6 +402,7 @@ const resolvedSocials = {
       const frontFace = rootEl.querySelector('.card-face-front') as HTMLElement;
       const backFace = rootEl.querySelector('.card-face-back') as HTMLElement;
 
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let isFlipped = rootEl.dataset.initialFlipped === 'true';
 
       // Apply initial flip state if configured
@@ -408,60 +413,66 @@ const resolvedSocials = {
       }
 
       // ================= 1. CARD MAIN LEVITATION (Active & Majestic Sine Wave) =================
-      const cardFloatTween = gsap.to(floatingAnchor, {
-        y: -38,
-        rotationZ: 1.8,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
+      const cardFloatTween = prefersReducedMotion
+        ? null
+        : gsap.to(floatingAnchor, {
+            y: -18,
+            rotationZ: 1.2,
+            duration: 3.0,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          });
 
       // Ground contact shadow breathes in reverse phase with card altitude
-      const shadowTween = gsap.to(ambientShadow, {
-        scaleX: 0.55,
-        scaleY: 0.55,
-        opacity: 0.15,
-        duration: 2.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
+      const shadowTween = prefersReducedMotion
+        ? null
+        : gsap.to(ambientShadow, {
+            scaleX: 0.72,
+            scaleY: 0.72,
+            opacity: 0.2,
+            duration: 3.0,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          });
 
       // ================= 2. SOCIAL SATELLITES INDEPENDENT FLOATING LOOPS =================
-      // Entrance spring pop
-      gsap.from(socialItems, {
-        scale: 0,
-        autoAlpha: 0,
-        y: 20,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'back.out(1.8)',
-        delay: 0.1,
-        clearProps: 'scale,autoAlpha',
-      });
-
-      // Dedicated infinite floating physics on inner .social-float-bob (never killed by mouse hover/tilt)
-      const bobConfigs = [
-        { y: -20, x: 8, rotation: 8, duration: 2.5, delay: 0 },    // GitHub
-        { y: 22, x: -9, rotation: -9, duration: 3.0, delay: 0.3 }, // LinkedIn
-        { y: -18, x: 9, rotation: -7, duration: 2.7, delay: 0.6 }, // YouTube
-        { y: 20, x: -8, rotation: 8, duration: 3.2, delay: 0.2 },  // Facebook
-      ];
-
-      socialBobs.forEach((bob, i) => {
-        const cfg = bobConfigs[i] || { y: -16, x: 6, rotation: 6, duration: 2.8, delay: 0 };
-        gsap.to(bob, {
-          y: cfg.y,
-          x: cfg.x,
-          rotation: cfg.rotation,
-          duration: cfg.duration,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: cfg.delay,
+      if (!prefersReducedMotion) {
+        // Entrance spring pop
+        gsap.from(socialItems, {
+          scale: 0,
+          autoAlpha: 0,
+          y: 16,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'back.out(1.6)',
+          delay: 0.1,
+          clearProps: 'scale,autoAlpha',
         });
-      });
+
+        // Dedicated infinite floating physics on inner .social-float-bob (never killed by mouse hover/tilt)
+        const bobConfigs = [
+          { y: -12, x: 5, rotation: 5, duration: 2.8, delay: 0 },    // GitHub
+          { y: 12, x: -6, rotation: -5, duration: 3.2, delay: 0.3 }, // LinkedIn
+          { y: -10, x: 6, rotation: -4, duration: 2.9, delay: 0.6 }, // YouTube
+          { y: 12, x: -5, rotation: 5, duration: 3.4, delay: 0.2 },  // Facebook
+        ];
+
+        socialBobs.forEach((bob, i) => {
+          const cfg = bobConfigs[i] || { y: -10, x: 4, rotation: 4, duration: 3.0, delay: 0 };
+          gsap.to(bob, {
+            y: cfg.y,
+            x: cfg.x,
+            rotation: cfg.rotation,
+            duration: cfg.duration,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: cfg.delay,
+          });
+        });
+      }
 
       // ================= 3. 3D INTERACTIVE TILT & PARALLAX =================
       const isMobile = window.innerWidth < 768;
@@ -651,8 +662,8 @@ const resolvedSocials = {
       // Cleanup on page transitions
       document.addEventListener('astro:before-swap', () => {
         rootEl.dataset.initialized = 'false';
-        cardFloatTween.kill();
-        shadowTween.kill();
+        cardFloatTween?.kill();
+        shadowTween?.kill();
         floatingAnchor.removeEventListener('mousemove', onMouseMove);
         floatingAnchor.removeEventListener('mouseleave', onMouseLeave);
         floatingAnchor.removeEventListener('click', performFlip);

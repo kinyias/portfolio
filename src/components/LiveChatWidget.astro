@@ -100,6 +100,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
   <!-- 2. EXPANDABLE FLOATING CHAT POPUP WINDOW -->
   <div
     id="widget-chat-window"
+    data-lenis-prevent
     class="widget-chat-modal fixed bottom-20 sm:bottom-22 right-4 sm:right-6 z-50 w-[94vw] sm:w-[420px] md:w-[450px] h-[580px] sm:h-[620px] max-h-[86vh] rounded-3xl border border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#0c101c]/95 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col pointer-events-auto hidden opacity-0 scale-90 origin-bottom-right"
   >
     <!-- Widget Top Header -->
@@ -201,6 +202,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
     <!-- Widget Message Body -->
     <div
       id="widget-messages-container"
+      data-lenis-prevent
       class="widget-body flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-4 scroll-smooth"
     >
       <!-- Timestamp divider -->
@@ -292,7 +294,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
               </div>
               <div class="space-y-0.5">
                 <span class="font-semibold text-blue-600 dark:text-blue-400"
-                  >💼 Work Experience:
+                  >💼 {isVi ? "Kinh nghiệm làm việc:" : "Work Experience:"}
                 </span>
                 <div class="text-slate-700 dark:text-slate-300 space-y-0.5 text-xs">
                   {
@@ -313,7 +315,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
               </div>
               <div>
                 <span class="font-semibold text-blue-600 dark:text-blue-400"
-                  >🎓 Education:
+                  >🎓 {isVi ? "Học vấn:" : "Education:"}
                 </span>
                 <span class="text-slate-700 dark:text-slate-300">
                   <strong class="text-slate-900 dark:text-white font-medium"
@@ -364,7 +366,7 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
               </div>
               <div>
                 <span class="font-semibold text-blue-600 dark:text-blue-400"
-                  >✉️ Contact Email:
+                  >✉️ {isVi ? "Email liên hệ:" : "Contact Email:"}
                 </span>
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
@@ -747,15 +749,23 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
         applyMaximizeState(isMaximized);
       }
 
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
       // 1. Teaser Pill entrance after 1.8s
       if (teaserPill) {
-        gsap.to(teaserPill, {
-          autoAlpha: 1,
-          y: 0,
-          delay: 1.8,
-          duration: 0.5,
-          ease: "back.out(1.5)",
-        });
+        if (prefersReducedMotion) {
+          gsap.set(teaserPill, { autoAlpha: 1, y: 0 });
+        } else {
+          gsap.to(teaserPill, {
+            autoAlpha: 1,
+            y: 0,
+            delay: 1.8,
+            duration: 0.5,
+            ease: "back.out(1.5)",
+          });
+        }
 
         teaserPill.addEventListener("click", (e) => {
           if ((e.target as HTMLElement).id !== "teaser-dismiss-btn") {
@@ -766,18 +776,22 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
         if (teaserDismiss) {
           teaserDismiss.addEventListener("click", (e) => {
             e.stopPropagation();
-            gsap.to(teaserPill, {
-              autoAlpha: 0,
-              y: 5,
-              duration: 0.25,
-              onComplete: () => teaserPill.remove(),
-            });
+            if (prefersReducedMotion) {
+              teaserPill.remove();
+            } else {
+              gsap.to(teaserPill, {
+                autoAlpha: 0,
+                y: 5,
+                duration: 0.25,
+                onComplete: () => teaserPill.remove(),
+              });
+            }
           });
         }
       }
 
       // 2. Typing dots infinite loop
-      if (typingDots.length) {
+      if (typingDots.length && !prefersReducedMotion) {
         gsap.to(typingDots, {
           y: -4,
           duration: 0.35,

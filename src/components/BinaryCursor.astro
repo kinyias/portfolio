@@ -1,0 +1,507 @@
+---
+// Two-layer frame-rate-independent binary reticle cursor matched to BinaryBackground.astro.
+// Activates exclusively on fine-pointer desktop mouse devices and restores native cursor for inputs.
+---
+
+<div class="binary-cursor-root" aria-hidden="true">
+  <!-- Expanding click shockwave ring -->
+  <div class="bc-pulse"></div>
+
+  <!-- Layer 2: Trailing binary corner-bracket reticle -->
+  <div class="bc-reticle">
+    <div class="bc-frame">
+      <span class="bc-corner bc-tl"></span>
+      <span class="bc-corner bc-tr"></span>
+      <span class="bc-corner bc-bl"></span>
+      <span class="bc-corner bc-br"></span>
+      <span class="bc-label"></span>
+      <span class="bc-bit">0</span>
+    </div>
+  </div>
+
+  <!-- Layer 1: Instant precision diamond core -->
+  <div class="bc-core">
+    <div class="bc-core-diamond"></div>
+  </div>
+</div>
+
+<style is:global>
+  html.has-binary-cursor,
+  html.has-binary-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-binary-cursor input,
+  html.has-binary-cursor textarea,
+  html.has-binary-cursor select,
+  html.has-binary-cursor [contenteditable='true'],
+  html.has-binary-cursor [contenteditable=''] {
+    cursor: text !important;
+  }
+
+  .binary-cursor-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+  }
+
+  html.has-binary-cursor .binary-cursor-root {
+    display: block;
+  }
+
+  .bc-core,
+  .bc-reticle,
+  .bc-pulse {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+  }
+
+  .bc-core {
+    margin-left: -2.5px;
+    margin-top: -2.5px;
+    width: 5px;
+    height: 5px;
+    transition: opacity 0.18s ease;
+  }
+
+  .bc-core-diamond {
+    width: 100%;
+    height: 100%;
+    border-radius: 1px;
+    background: #1d4ed8;
+    transform: rotate(45deg);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  html.dark .bc-core-diamond {
+    background: #f0f9ff;
+  }
+
+  .binary-cursor-root.is-labeled .bc-core-diamond {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.2);
+  }
+
+  .binary-cursor-root.is-pressed .bc-core-diamond {
+    transform: rotate(45deg) scale(0.65);
+  }
+
+  .bc-reticle {
+    transition: opacity 0.2s ease;
+  }
+
+  .bc-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%);
+    border-radius: 4px;
+    background: transparent;
+    transition:
+      width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.24s ease,
+      border-radius 0.24s ease,
+      transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bc-corner {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-color: rgba(37, 99, 235, 0.82);
+    border-style: solid;
+    border-width: 0;
+    transition: border-color 0.2s ease, width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark .bc-corner {
+    border-color: rgba(56, 189, 248, 0.88);
+  }
+
+  .bc-tl {
+    top: 0;
+    left: 0;
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+    border-top-left-radius: 2px;
+  }
+
+  .bc-tr {
+    top: 0;
+    right: 0;
+    border-top-width: 1.5px;
+    border-right-width: 1.5px;
+    border-top-right-radius: 2px;
+  }
+
+  .bc-bl {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 1.5px;
+    border-left-width: 1.5px;
+    border-bottom-left-radius: 2px;
+  }
+
+  .bc-br {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+    border-bottom-right-radius: 2px;
+  }
+
+  .bc-bit {
+    position: absolute;
+    right: -8px;
+    bottom: -9px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(37, 99, 235, 0.85);
+    transition: opacity 0.18s ease, color 0.2s ease;
+  }
+
+  html.dark .bc-bit {
+    color: rgba(56, 189, 248, 0.9);
+  }
+
+  .bc-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1d4ed8;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark .bc-label {
+    color: #f0f9ff;
+  }
+
+  /* Hover interactive element */
+  .binary-cursor-root.is-hover .bc-frame {
+    width: 40px;
+    height: 40px;
+    background: rgba(37, 99, 235, 0.08);
+  }
+
+  html.dark .binary-cursor-root.is-hover .bc-frame {
+    background: rgba(56, 189, 248, 0.11);
+  }
+
+  .binary-cursor-root.is-hover .bc-corner {
+    width: 8px;
+    height: 8px;
+    border-color: rgba(29, 78, 216, 0.95);
+  }
+
+  html.dark .binary-cursor-root.is-hover .bc-corner {
+    border-color: rgba(240, 249, 255, 0.92);
+  }
+
+  /* Labeled action element (e.g. VIEW, FLIP, READ, COPY) */
+  .binary-cursor-root.is-labeled .bc-frame {
+    width: auto;
+    height: 28px;
+    padding: 0 12px;
+    background: rgba(248, 250, 252, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  html.dark .binary-cursor-root.is-labeled .bc-frame {
+    background: rgba(11, 15, 25, 0.84);
+  }
+
+  .binary-cursor-root.is-labeled .bc-label {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .binary-cursor-root.is-labeled .bc-bit {
+    opacity: 0;
+  }
+
+  /* Pressed click feedback */
+  .binary-cursor-root.is-pressed .bc-frame {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  /* Click shockwave ring */
+  .bc-pulse {
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    border-radius: 9999px;
+    border: 1px solid rgba(37, 99, 235, 0.65);
+  }
+
+  html.dark .bc-pulse {
+    border-color: rgba(56, 189, 248, 0.72);
+  }
+
+  .bc-pulse.is-pulsing {
+    animation: bc-shockwave 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes bc-shockwave {
+    0% {
+      opacity: 0.9;
+      transform: translate3d(var(--px), var(--py), 0) scale(0.45);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--px), var(--py), 0) scale(2.1);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  declare global {
+    interface Window {
+      __binaryCursorCleanup?: (() => void) | null;
+    }
+  }
+
+  function initBinaryCursor() {
+    if (window.__binaryCursorCleanup) {
+      window.__binaryCursorCleanup();
+    }
+
+    const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHoverFine) return;
+
+    const root = document.querySelector('.binary-cursor-root') as HTMLElement | null;
+    if (!root) return;
+
+    const coreEl = root.querySelector('.bc-core') as HTMLElement | null;
+    const reticleEl = root.querySelector('.bc-reticle') as HTMLElement | null;
+    const labelEl = root.querySelector('.bc-label') as HTMLElement | null;
+    const bitEl = root.querySelector('.bc-bit') as HTMLElement | null;
+    const pulseEl = root.querySelector('.bc-pulse') as HTMLElement | null;
+    if (!coreEl || !reticleEl) return;
+
+    let isActive = false;
+    let isHiddenForInput = false;
+    let isHovering = false;
+    let isLabeled = false;
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.5;
+    let coreX = targetX;
+    let coreY = targetY;
+    let retX = targetX;
+    let retY = targetY;
+    let lastTravelX = targetX;
+    let lastTravelY = targetY;
+    let travelAccum = 0;
+    let bitValue = 0;
+
+    const INTERACTIVE_SEL = 'a, button, [role="button"], summary, label, [data-cursor]';
+    const INPUT_SEL = 'input, textarea, select, [contenteditable="true"], [contenteditable=""]';
+
+    const setVisibility = (visible: boolean) => {
+      const op = visible ? '1' : '0';
+      coreEl.style.opacity = op;
+      reticleEl.style.opacity = op;
+    };
+
+    const flipBit = () => {
+      bitValue = bitValue ? 0 : 1;
+      if (bitEl) bitEl.textContent = String(bitValue);
+    };
+
+    const updateTargetState = (target: EventTarget | null) => {
+      const el = target instanceof HTMLElement ? target : null;
+      if (!el) {
+        isHiddenForInput = false;
+        isHovering = false;
+        isLabeled = false;
+        root.classList.remove('is-hover', 'is-labeled');
+        return;
+      }
+
+      if (el.closest(INPUT_SEL)) {
+        isHiddenForInput = true;
+        setVisibility(false);
+        root.classList.remove('is-hover', 'is-labeled');
+        return;
+      }
+
+      isHiddenForInput = false;
+      if (isActive) setVisibility(true);
+
+      const labeledEl = el.closest('[data-cursor]') as HTMLElement | null;
+      const customLabel = labeledEl?.getAttribute('data-cursor')?.trim();
+      if (customLabel) {
+        isLabeled = true;
+        isHovering = false;
+        if (labelEl) labelEl.textContent = customLabel;
+        root.classList.add('is-labeled');
+        root.classList.remove('is-hover');
+        return;
+      }
+
+      isLabeled = false;
+      root.classList.remove('is-labeled');
+
+      if (el.closest(INTERACTIVE_SEL)) {
+        isHovering = true;
+        root.classList.add('is-hover');
+      } else {
+        isHovering = false;
+        root.classList.remove('is-hover');
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+
+      targetX = e.clientX;
+      targetY = e.clientY;
+
+      if (!isActive) {
+        isActive = true;
+        coreX = targetX;
+        coreY = targetY;
+        retX = targetX;
+        retY = targetY;
+        lastTravelX = targetX;
+        lastTravelY = targetY;
+        document.documentElement.classList.add('has-binary-cursor');
+      }
+
+      const dx = targetX - lastTravelX;
+      const dy = targetY - lastTravelY;
+      travelAccum += Math.hypot(dx, dy);
+      lastTravelX = targetX;
+      lastTravelY = targetY;
+
+      if (travelAccum > 70) {
+        travelAccum = 0;
+        flipBit();
+      }
+
+      updateTargetState(e.target);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || isHiddenForInput) return;
+      root.classList.add('is-pressed');
+      flipBit();
+
+      if (pulseEl) {
+        pulseEl.style.setProperty('--px', `${e.clientX}px`);
+        pulseEl.style.setProperty('--py', `${e.clientY}px`);
+        pulseEl.classList.remove('is-pulsing');
+        // Force restart animation cleanly
+        void pulseEl.offsetWidth;
+        pulseEl.classList.add('is-pulsing');
+      }
+    };
+
+    const onPointerUp = () => {
+      root.classList.remove('is-pressed');
+    };
+
+    const onMouseLeave = () => {
+      isActive = false;
+      setVisibility(false);
+    };
+
+    const onBlur = () => {
+      isActive = false;
+      setVisibility(false);
+    };
+
+    const tick = (_time: number, deltaTime: number) => {
+      if (!isActive || isHiddenForInput) return;
+
+      const dt = Math.min(deltaTime, 50) * 0.001;
+      const coreFactor = 1 - Math.exp(-40 * dt);
+      const retFactor = 1 - Math.exp(-11.5 * dt);
+
+      coreX += (targetX - coreX) * coreFactor;
+      coreY += (targetY - coreY) * coreFactor;
+
+      const prevRetX = retX;
+      const prevRetY = retY;
+      retX += (targetX - retX) * retFactor;
+      retY += (targetY - retY) * retFactor;
+
+      coreEl.style.transform = `translate3d(${coreX.toFixed(2)}px, ${coreY.toFixed(2)}px, 0)`;
+
+      // Subtle velocity stretch only in idle state
+      if (!isHovering && !isLabeled) {
+        const vx = retX - prevRetX;
+        const vy = retY - prevRetY;
+        const speed = Math.hypot(vx, vy);
+        const stretch = Math.min(speed * 0.008, 0.08);
+        const sx = 1 + stretch;
+        const sy = 1 - stretch * 0.7;
+        const angle = speed > 0.6 ? Math.atan2(vy, vx) * (180 / Math.PI) : 0;
+        reticleEl.style.transform =
+          speed > 0.6
+            ? `translate3d(${retX.toFixed(2)}px, ${retY.toFixed(2)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${(-angle).toFixed(1)}deg)`
+            : `translate3d(${retX.toFixed(2)}px, ${retY.toFixed(2)}px, 0)`;
+      } else {
+        reticleEl.style.transform = `translate3d(${retX.toFixed(2)}px, ${retY.toFixed(2)}px, 0)`;
+      }
+    };
+
+    gsap.ticker.add(tick);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        gsap.ticker.remove(tick);
+      } else {
+        gsap.ticker.add(tick);
+      }
+    };
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
+    window.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const cleanup = () => {
+      gsap.ticker.remove(tick);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      document.removeEventListener('mouseleave', onMouseLeave);
+      window.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.documentElement.classList.remove('has-binary-cursor');
+      if (window.__binaryCursorCleanup === cleanup) {
+        window.__binaryCursorCleanup = null;
+      }
+    };
+
+    window.__binaryCursorCleanup = cleanup;
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+  }
+
+  initBinaryCursor();
+  document.addEventListener('astro:page-load', initBinaryCursor);
+</script>

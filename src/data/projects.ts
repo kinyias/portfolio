@@ -17,6 +17,7 @@ export interface ProjectItem {
   image: ImageMetadata;
   tags: string[];
   metrics: string;
+  featured?: boolean;
   demoUrl: string;
   githubUrl: string;
   highlights: {
@@ -30,6 +31,7 @@ export const projectsData: ProjectItem[] = [
     id: 'reply-ease-ai',
     num: '01',
     title: 'ReplyEase AI',
+    featured: true,
     category: 'Autonomous AI & SaaS Platform',
     year: '2026',
     tagline: {
@@ -64,6 +66,7 @@ export const projectsData: ProjectItem[] = [
     id: 'paselsub',
     num: '02',
     title: 'PaselSub',
+    featured: true,
     category: 'AI Media & Desktop Studio',
     year: '2026',
     tagline: {
@@ -194,6 +197,7 @@ export const projectsData: ProjectItem[] = [
     id: 'tkhang-fashion',
     num: '06',
     title: 'TKhang - Men Fashion',
+    featured: true,
     category: 'E-Commerce & AI Platform',
     year: '2025',
     tagline: {

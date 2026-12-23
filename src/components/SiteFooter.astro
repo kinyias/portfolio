@@ -1,0 +1,70 @@
+---
+import { getLangFromUrl, useTranslations, useTranslatedPath, type Lang } from '../i18n/utils';
+import { PROFILE_DATA } from '../data/profile';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { href: translatePath('/'), label: t('nav.home') },
+  { href: translatePath('/projects'), label: t('nav.projects') },
+  { href: translatePath('/blog'), label: t('nav.blog') },
+  { href: translatePath('/chat'), label: 'Chat' },
+];
+
+const socialLinks = [
+  { href: PROFILE_DATA.github, label: 'GitHub', external: true },
+  { href: PROFILE_DATA.linkedin, label: 'LinkedIn', external: true },
+  { href: 'https://youtube.com/@kinyias', label: 'YouTube', external: true },
+  { href: 'https://facebook.com/kinyias', label: 'Facebook', external: true },
+  { href: `mailto:${PROFILE_DATA.email}`, label: PROFILE_DATA.email, external: false },
+];
+---
+
+<footer class="site-footer relative z-10 border-t border-black/10 dark:border-white/10 mt-auto">
+  <div class="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div class="space-y-1.5">
+      <a
+        href={translatePath('/')}
+        class="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+      >
+        Thái Tín Khang ({PROFILE_DATA.handle})
+      </a>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        &copy; {year} Thái Tín Khang. {t('footer.rights')}
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-xs">
+      <nav class="flex flex-wrap items-center gap-4" aria-label="Footer navigation">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-3.5 text-slate-500 dark:text-slate-400 font-mono">
+        {socialLinks.map((social) => (
+          <a
+            href={social.href}
+            target={social.external ? '_blank' : undefined}
+            rel={social.external ? 'noopener noreferrer' : undefined}
+            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          >
+            {social.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

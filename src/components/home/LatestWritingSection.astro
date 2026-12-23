@@ -1,0 +1,76 @@
+---
+import { fetchBlogPosts } from '../../utils/blogApi';
+import { useTranslations, useTranslatedPath, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const { data: posts } = await fetchBlogPosts({ lang, limit: 3 });
+
+function formatDate(dateStr: string | null): string {
+  if (!dateStr) return '';
+  return new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).format(new Date(dateStr));
+}
+---
+
+<section id="latest-writing" class="home-reveal space-y-8">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+      {t('home.writingTitle')}
+    </h2>
+    <a
+      href={translatePath('/blog')}
+      class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+    >
+      <span>{t('home.viewAllArticles')}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <!-- Editorial Index List (distinct from card grids) -->
+  <div class="divide-y divide-black/10 dark:divide-white/10 border-t border-black/10 dark:border-white/10">
+    {posts.map((post) => (
+      <a
+        href={translatePath(`/blog/${post.slug}`)}
+        class="group py-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3 md:gap-8 hover:bg-slate-900/[0.02] dark:hover:bg-white/[0.02] transition-colors rounded-lg px-2 -mx-2"
+      >
+        <div class="md:w-44 shrink-0 text-xs font-mono text-slate-500 dark:text-slate-400 space-y-0.5">
+          <div>{formatDate(post.publishedAt)}</div>
+          {post.category && (
+            <div class="text-blue-600 dark:text-blue-400">{post.category.name}</div>
+          )}
+        </div>
+
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+            {post.title}
+          </h3>
+          {post.excerpt && (
+            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">
+              {post.excerpt}
+            </p>
+          )}
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <span>{post.readingTime} {t('blog.readTime')}</span>
+          <span
+            class="text-base text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

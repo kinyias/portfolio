@@ -1,0 +1,101 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import BlogCard from './BlogCard.astro';
+import FeaturedCard from './FeaturedCard.astro';
+import BlogSearchFilter from './BlogSearchFilter.astro';
+import { fetchBlogPosts, fetchBlogCategories } from '../../utils/blogApi';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const isVi = lang === 'vi';
+
+const { data: posts } = await fetchBlogPosts({ lang, limit: 30 });
+const categories = await fetchBlogCategories(lang);
+
+const featuredPost = posts.find((p) => p.featured) || (posts.length > 0 ? posts[0] : null);
+const articleUnit = isVi ? 'bài viết' : posts.length === 1 ? 'article' : 'articles';
+---
+
+<BlogLayout
+  title={isVi ? 'Blog Công Nghệ & Kỹ Thuật - Thái Tín Khang (kinyias)' : 'Engineering & Tech Blog - Thái Tín Khang (kinyias)'}
+  description={
+    isVi
+      ? 'Các bài viết kỹ thuật chuyên sâu về kiến trúc full-stack, cơ sở dữ liệu phân tán Turso libSQL, và ứng dụng AI với Gemini.'
+      : 'Technical deep dives on modern web architectures, distributed edge databases with Turso libSQL, and AI engineering with Gemini.'
+  }
+>
+  <div class="w-full py-2 sm:py-4">
+    <!-- Header Section -->
+    <section class="mb-10 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-[1.12] mb-4">
+        {t('blog.title')}
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed text-pretty">
+        {t('blog.subtitle')}
+      </p>
+    </section>
+
+    <!-- Featured Post Spotlight (hidden automatically when filtering) -->
+    {featuredPost && (
+      <section id="featured-post-section" class="mb-12">
+        <FeaturedCard post={featuredPost} lang={lang} />
+      </section>
+    )}
+
+    <!-- Search & Filter Controls -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          {t('blog.latestTitle')}
+        </h2>
+        <span
+          id="blog-visible-count"
+          data-unit={articleUnit}
+          class="text-xs font-mono text-slate-500 dark:text-slate-400"
+        >
+          {posts.length} {articleUnit}
+        </span>
+      </div>
+
+      <BlogSearchFilter categories={categories} lang={lang} totalPosts={posts.length} />
+
+      <!-- Articles Grid (Featured post is hidden in default view and shown when filtering) -->
+      <div id="blog-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {posts.map((post) => (
+          <BlogCard
+            post={post}
+            lang={lang}
+            isFeatured={Boolean(featuredPost && post.id === featuredPost.id)}
+          />
+        ))}
+      </div>
+
+      <!-- Empty State -->
+      <div
+        id="blog-empty-state"
+        class="hidden py-16 px-6 text-center rounded-2xl border border-dashed border-black/15 dark:border-white/15 bg-black/[0.01] dark:bg-white/[0.01]"
+      >
+        <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100 mb-1.5">
+          {t('blog.noResults')}
+        </h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mb-5 max-w-sm mx-auto">
+          {isVi
+            ? 'Hãy thử tìm kiếm với từ khóa khác hoặc xóa bộ lọc đang chọn.'
+            : 'Try searching for different keywords or clearing active filters.'}
+        </p>
+        <button
+          type="button"
+          id="reset-filters-btn"
+          class="px-5 py-2.5 rounded-full text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
+        >
+          {t('blog.noResultsReset')}
+        </button>
+      </div>
+    </section>
+  </div>
+</BlogLayout>

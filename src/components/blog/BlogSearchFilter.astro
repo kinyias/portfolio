@@ -13,11 +13,11 @@ const t = useTranslations(lang);
 ---
 
 <div class="blog-search-filter-wrapper space-y-5 mb-10">
-  <!-- Search input and Sort selector row -->
   <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
     <!-- Search Bar -->
     <div class="relative flex-1">
-      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+      <label for="blog-search-input" class="sr-only">{t('blog.searchPlaceholder')}</label>
+      <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 dark:text-slate-400">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -28,14 +28,14 @@ const t = useTranslations(lang);
         type="text"
         id="blog-search-input"
         placeholder={t('blog.searchPlaceholder')}
-        class="w-full pl-10 pr-10 py-2.5 rounded-xl text-sm bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all shadow-xs"
+        class="w-full pl-10 pr-10 py-2.5 rounded-xl text-sm bg-white/85 dark:bg-[#111726]/85 backdrop-blur-md border border-black/15 dark:border-white/15 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/50 focus:border-blue-600 transition-all shadow-xs"
         autocomplete="off"
       />
 
       <button
         type="button"
         id="blog-search-clear"
-        class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+        class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 cursor-pointer"
         aria-label="Clear search"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -45,17 +45,17 @@ const t = useTranslations(lang);
       </button>
     </div>
 
-    <!-- Sort selector -->
+    <!-- Sort Selector -->
     <div class="flex items-center gap-2 self-end sm:self-auto">
-      <label for="blog-sort-select" class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
+      <label for="blog-sort-select" class="text-xs font-mono text-slate-600 dark:text-slate-400 hidden sm:inline">
         Sort:
       </label>
       <select
         id="blog-sort-select"
-        class="px-3 py-2 rounded-xl text-xs font-mono bg-white/80 dark:bg-[#111726]/80 backdrop-blur-md border border-black/10 dark:border-white/10 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer shadow-xs"
+        class="px-3.5 py-2.5 rounded-xl text-xs font-mono bg-white/85 dark:bg-[#111726]/85 backdrop-blur-md border border-black/15 dark:border-white/15 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600/50 cursor-pointer shadow-xs"
       >
-        <option value="latest">{lang === 'vi' ? 'Mới nhất' : 'Latest'}</option>
-        <option value="oldest">{lang === 'vi' ? 'Cũ nhất' : 'Oldest'}</option>
+        <option value="latest">{t('blog.sortLatest')}</option>
+        <option value="oldest">{t('blog.sortOldest')}</option>
       </select>
     </div>
   </div>
@@ -69,44 +69,63 @@ const t = useTranslations(lang);
     >
       {t('blog.allCategories')} ({totalPosts})
     </button>
-    {
-      categories.map((cat) => (
-        <button
-          type="button"
-          data-category={cat.slug}
-          class="category-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all duration-200 cursor-pointer bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-black/10 dark:hover:bg-white/15"
-        >
-          {cat.name}
-          {cat.postCount !== undefined && <span class="opacity-60 ml-1">({cat.postCount})</span>}
-        </button>
-      ))
-    }
+    {categories.map((cat) => (
+      <button
+        type="button"
+        data-category={cat.slug}
+        class="category-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all duration-200 cursor-pointer bg-slate-900/5 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:bg-slate-900/10 dark:hover:bg-white/15"
+      >
+        {cat.name}
+        {cat.postCount !== undefined && <span class="opacity-65 ml-1">({cat.postCount})</span>}
+      </button>
+    ))}
   </div>
 </div>
 
 <script>
-  // Client-side instant filter orchestrator
   function initBlogFilter() {
     const searchInput = document.getElementById('blog-search-input') as HTMLInputElement | null;
     const clearBtn = document.getElementById('blog-search-clear') as HTMLButtonElement | null;
     const sortSelect = document.getElementById('blog-sort-select') as HTMLSelectElement | null;
     const categoryButtons = document.querySelectorAll('.category-pill');
-    const cards = Array.from(document.querySelectorAll('.blog-card')) as HTMLElement[];
-    const emptyState = document.getElementById('blog-empty-state');
     const cardsGrid = document.getElementById('blog-cards-grid');
+    const featuredSection = document.getElementById('featured-post-section');
+    const emptyState = document.getElementById('blog-empty-state');
+    const countLabel = document.getElementById('blog-visible-count');
+
+    if (!cardsGrid) return;
+    if (cardsGrid.dataset.filterInit === 'true') return;
+    cardsGrid.dataset.filterInit = 'true';
+
+    const cards = Array.from(cardsGrid.querySelectorAll('.blog-card')) as HTMLElement[];
 
     let currentCategory = '';
     let currentSearch = '';
-    let currentSort = 'latest';
+    let currentSort = sortSelect?.value || 'latest';
+
+    function sortCards() {
+      const sorted = [...cards].sort((a, b) => {
+        const timeA = Date.parse(a.getAttribute('data-date') || '') || 0;
+        const timeB = Date.parse(b.getAttribute('data-date') || '') || 0;
+        return currentSort === 'oldest' ? timeA - timeB : timeB - timeA;
+      });
+      sorted.forEach((card) => cardsGrid!.appendChild(card));
+    }
 
     function applyFilter() {
+      const isFiltering = Boolean(currentCategory || currentSearch);
       let visibleCount = 0;
+
+      if (featuredSection) {
+        featuredSection.classList.toggle('hidden', isFiltering);
+      }
 
       cards.forEach((card) => {
         const title = card.getAttribute('data-title') || '';
         const excerpt = card.getAttribute('data-excerpt') || '';
         const category = card.getAttribute('data-category') || '';
         const tags = card.getAttribute('data-tags') || '';
+        const isFeatured = card.getAttribute('data-featured') === 'true';
 
         const matchesCat = !currentCategory || category === currentCategory;
         const matchesQuery =
@@ -115,7 +134,10 @@ const t = useTranslations(lang);
           excerpt.includes(currentSearch) ||
           tags.includes(currentSearch);
 
-        if (matchesCat && matchesQuery) {
+        // Hide the featured post from the grid only when Featured Spotlight is visible
+        const hideDuplicateFeatured = !isFiltering && isFeatured;
+
+        if (matchesCat && matchesQuery && !hideDuplicateFeatured) {
           card.classList.remove('hidden');
           visibleCount++;
         } else {
@@ -123,72 +145,66 @@ const t = useTranslations(lang);
         }
       });
 
-      // Show/hide empty state
+      if (countLabel) {
+        const totalVisible = isFiltering ? visibleCount : visibleCount + (featuredSection ? 1 : 0);
+        const unit = countLabel.dataset.unit || 'articles';
+        countLabel.textContent = `${totalVisible} ${unit}`;
+      }
+
       if (emptyState) {
-        if (visibleCount === 0) {
-          emptyState.classList.remove('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-        }
+        emptyState.classList.toggle('hidden', visibleCount > 0 || (!isFiltering && Boolean(featuredSection)));
       }
     }
 
-    // Search events
-    if (searchInput) {
-      searchInput.addEventListener('input', () => {
-        currentSearch = searchInput.value.trim().toLowerCase();
-        if (clearBtn) {
-          if (currentSearch) {
-            clearBtn.classList.remove('hidden');
-          } else {
-            clearBtn.classList.add('hidden');
-          }
-        }
-        applyFilter();
-      });
-    }
+    searchInput?.addEventListener('input', () => {
+      currentSearch = searchInput.value.trim().toLowerCase();
+      clearBtn?.classList.toggle('hidden', !currentSearch);
+      applyFilter();
+    });
 
-    if (clearBtn && searchInput) {
-      clearBtn.addEventListener('click', () => {
+    clearBtn?.addEventListener('click', () => {
+      if (searchInput) {
         searchInput.value = '';
-        currentSearch = '';
-        clearBtn.classList.add('hidden');
         searchInput.focus();
-        applyFilter();
-      });
-    }
+      }
+      currentSearch = '';
+      clearBtn.classList.add('hidden');
+      applyFilter();
+    });
 
-    // Category button click
+    sortSelect?.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      sortCards();
+      applyFilter();
+    });
+
     categoryButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         categoryButtons.forEach((b) => {
           b.classList.remove('active', 'bg-blue-600', 'text-white', 'shadow-xs');
-          b.classList.add('bg-black/[0.04]', 'dark:bg-white/[0.06]', 'text-slate-600', 'dark:text-slate-300');
+          b.classList.add('bg-slate-900/5', 'dark:bg-white/[0.06]', 'text-slate-700', 'dark:text-slate-300');
         });
 
         btn.classList.add('active', 'bg-blue-600', 'text-white', 'shadow-xs');
-        btn.classList.remove('bg-black/[0.04]', 'dark:bg-white/[0.06]', 'text-slate-600', 'dark:text-slate-300');
+        btn.classList.remove('bg-slate-900/5', 'dark:bg-white/[0.06]', 'text-slate-700', 'dark:text-slate-300');
 
         currentCategory = btn.getAttribute('data-category') || '';
         applyFilter();
       });
     });
 
-    // Reset button inside empty state
     const resetBtn = document.getElementById('reset-filters-btn');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        if (searchInput) {
-          searchInput.value = '';
-          currentSearch = '';
-        }
-        if (clearBtn) clearBtn.classList.add('hidden');
-        const firstCategoryBtn = categoryButtons[0] as HTMLButtonElement | undefined;
-        firstCategoryBtn?.click();
-      });
-    }
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      currentSearch = '';
+      clearBtn?.classList.add('hidden');
+      (categoryButtons[0] as HTMLButtonElement | undefined)?.click();
+    });
+
+    sortCards();
+    applyFilter();
   }
 
-  // Run on mount
   initBlogFilter();
+  document.addEventListener('astro:page-load', initBlogFilter);
 </script>
