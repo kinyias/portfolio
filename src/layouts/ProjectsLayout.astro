@@ -1,4 +1,5 @@
 ---
+import BinaryBackground from '../components/BinaryBackground.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -48,6 +49,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
     </script>
   </head>
   <body class="projects-body">
+    <BinaryBackground baseOpacity={0.18} hoverOpacity={0.78} waveRadius={340} />
     <main class="projects-fullscreen-stage">
       <slot />
     </main>
@@ -76,6 +78,7 @@ const currentLocale = Astro.currentLocale ?? 'en';
     height: 100dvh;
     overflow: hidden;
     position: relative;
+    z-index: 10;
     display: flex;
     flex-direction: column;
   }

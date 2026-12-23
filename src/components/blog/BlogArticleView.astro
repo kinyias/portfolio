@@ -68,7 +68,7 @@ const defaultDesc = isVi
     </div>
 
     <!-- Article Header -->
-    <header class="mb-10 max-w-4xl">
+    <header class="mb-8 p-6 sm:p-8 rounded-2xl bg-white/90 dark:bg-[#0f1524]/90 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgba(15,23,42,0.04)] dark:shadow-[0_12px_35px_rgba(0,0,0,0.35)]">
       <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mb-4">
         {post.category && (
           <span class="px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 font-semibold">
@@ -154,8 +154,8 @@ const defaultDesc = isVi
     )}
 
     <!-- Reading Stage -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-      <div class="lg:col-span-8 min-w-0">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="lg:col-span-8 min-w-0 p-6 sm:p-8 lg:p-10 rounded-2xl bg-white/92 dark:bg-[#0f1524]/92 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-[0_8px_30px_rgba(15,23,42,0.04)] dark:shadow-[0_12px_35px_rgba(0,0,0,0.35)]">
         <div class="article-body" set:html={renderedHtml} />
 
         {post.tags && post.tags.length > 0 && (
@@ -191,9 +191,9 @@ const defaultDesc = isVi
 
       <!-- Desktop Sticky Sidebar -->
       <aside class="lg:col-span-4 hidden lg:block">
-        <div class="sticky top-24 space-y-6">
+        <div class="sticky top-24 space-y-5">
           {toc && toc.length > 0 && (
-            <div class="p-5 rounded-2xl bg-white/75 dark:bg-[#111726]/75 backdrop-blur-md border border-black/10 dark:border-white/10">
+            <div class="p-5 rounded-2xl bg-white/90 dark:bg-[#0f1524]/90 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-xs">
               <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
                 {t('blog.tableOfContents')}
               </h3>
@@ -213,13 +213,13 @@ const defaultDesc = isVi
           )}
 
           {alternateUrl && post.alternate && (
-            <div class="p-5 rounded-2xl bg-blue-600/[0.06] dark:bg-blue-400/[0.08] border border-blue-600/20 dark:border-blue-400/20">
-              <p class="text-xs font-mono font-semibold text-blue-700 dark:text-blue-300 mb-1.5">
+            <div class="p-5 rounded-2xl bg-white/90 dark:bg-[#0f1524]/90 backdrop-blur-md border border-blue-600/25 dark:border-blue-400/25 shadow-xs">
+              <p class="text-xs font-mono font-semibold text-blue-700 dark:text-blue-300 mb-2">
                 {isVi ? 'Bản dịch song ngữ' : 'Multilingual Edition'}
               </p>
               <a
                 href={alternateUrl}
-                class="block p-3 rounded-xl bg-white/85 dark:bg-[#0b0f19]/85 border border-blue-600/15 dark:border-blue-400/20 text-xs font-medium text-blue-700 dark:text-blue-300 hover:border-blue-600 dark:hover:border-blue-400 transition-colors group"
+                class="block p-3 rounded-xl bg-blue-600/[0.05] dark:bg-blue-400/[0.08] border border-blue-600/15 dark:border-blue-400/20 text-xs font-medium text-blue-700 dark:text-blue-300 hover:border-blue-600 dark:hover:border-blue-400 transition-colors group"
               >
                 <span class="line-clamp-2 leading-snug group-hover:underline">
                   {post.alternate.title}
@@ -232,7 +232,7 @@ const defaultDesc = isVi
             </div>
           )}
 
-          <div class="p-5 rounded-2xl bg-white/75 dark:bg-[#111726]/75 backdrop-blur-md border border-black/10 dark:border-white/10">
+          <div class="p-5 rounded-2xl bg-white/90 dark:bg-[#0f1524]/90 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-xs">
             <div class="flex items-center gap-3 mb-3">
               <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-mono font-bold text-sm">
                 TK

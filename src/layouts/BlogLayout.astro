@@ -1,6 +1,7 @@
 ---
 import Navbar from '../components/Navbar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import BinaryBackground from '../components/BinaryBackground.astro';
 import LiveChatWidget from '../components/LiveChatWidget.astro';
 import SmoothScroll from '../components/SmoothScroll.astro';
 import BinaryCursor from '../components/BinaryCursor.astro';
@@ -80,6 +81,12 @@ if (alternate && alternate.slug) {
     </script>
   </head>
   <body>
+    <BinaryBackground
+      baseOpacity={isArticle ? 0.12 : 0.18}
+      hoverOpacity={isArticle ? 0.55 : 0.78}
+      waveRadius={340}
+    />
+
     <!-- Top Reading Progress Indicator (Scroll-driven CSS + ScrollTrigger fallback) -->
     {isArticle && (
       <div id="reading-progress-track" class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-[60] pointer-events-none">
