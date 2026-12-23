@@ -194,44 +194,79 @@
     color: #f0f9ff;
   }
 
-  /* Hover interactive element */
+  /* Hover interactive element: enlarge + shift to vivid Emerald signal accent */
   .binary-cursor-root.is-hover .bc-frame {
-    width: 40px;
-    height: 40px;
-    background: rgba(37, 99, 235, 0.08);
+    width: 42px;
+    height: 42px;
+    background: rgba(16, 185, 129, 0.16);
+    box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.22);
   }
 
   html.dark .binary-cursor-root.is-hover .bc-frame {
-    background: rgba(56, 189, 248, 0.11);
+    background: rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.28);
   }
 
   .binary-cursor-root.is-hover .bc-corner {
-    width: 8px;
-    height: 8px;
-    border-color: rgba(29, 78, 216, 0.95);
+    width: 9px;
+    height: 9px;
+    border-color: #059669;
   }
 
   html.dark .binary-cursor-root.is-hover .bc-corner {
-    border-color: rgba(240, 249, 255, 0.92);
+    border-color: #34d399;
+  }
+
+  .binary-cursor-root.is-hover .bc-core-diamond {
+    background: #059669;
+    transform: rotate(45deg) scale(1.35);
+  }
+
+  html.dark .binary-cursor-root.is-hover .bc-core-diamond {
+    background: #34d399;
+    transform: rotate(45deg) scale(1.35);
+  }
+
+  .binary-cursor-root.is-hover .bc-bit {
+    color: #059669;
+  }
+
+  html.dark .binary-cursor-root.is-hover .bc-bit {
+    color: #34d399;
   }
 
   /* Labeled action element (e.g. VIEW, FLIP, READ, COPY) */
   .binary-cursor-root.is-labeled .bc-frame {
     width: auto;
-    height: 28px;
-    padding: 0 12px;
-    background: rgba(248, 250, 252, 0.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    height: 30px;
+    padding: 0 13px;
+    background: #2563eb;
+    box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
   }
 
   html.dark .binary-cursor-root.is-labeled .bc-frame {
-    background: rgba(11, 15, 25, 0.84);
+    background: #38bdf8;
+    box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.55);
+  }
+
+  .binary-cursor-root.is-labeled .bc-corner {
+    width: 7px;
+    height: 7px;
+    border-color: rgba(248, 250, 252, 0.9);
+  }
+
+  html.dark .binary-cursor-root.is-labeled .bc-corner {
+    border-color: rgba(11, 15, 25, 0.65);
   }
 
   .binary-cursor-root.is-labeled .bc-label {
+    color: #f8fafc;
     opacity: 1;
     transform: scale(1);
+  }
+
+  html.dark .binary-cursor-root.is-labeled .bc-label {
+    color: #0b0f19;
   }
 
   .binary-cursor-root.is-labeled .bc-bit {
