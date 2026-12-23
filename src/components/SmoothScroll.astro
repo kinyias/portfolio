@@ -8,7 +8,7 @@
 <div
   id="page-depth-rail"
   aria-hidden="true"
-  class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2 pointer-events-none transition-opacity duration-300 opacity-0"
+  class="hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 w-10 flex-col items-center gap-2 pointer-events-none transition-opacity duration-300 opacity-0"
 >
   <div class="w-[2px] h-32 bg-slate-900/10 dark:bg-white/15 rounded-full relative overflow-hidden">
     <div
@@ -16,7 +16,7 @@
       class="absolute top-0 inset-x-0 h-8 bg-blue-600 dark:bg-blue-400 rounded-full will-change-transform"
     ></div>
   </div>
-  <span id="page-depth-pct" class="text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500">
+  <span id="page-depth-pct" class="w-full text-center text-[10px] font-mono tabular-nums text-slate-400 dark:text-slate-500 whitespace-nowrap">
     00%
   </span>
 </div>
@@ -57,39 +57,59 @@
     const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-parallax]'));
     const floatEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-float]'));
 
+    let maxThumbY = 96;
+    let lastPct = -1;
+
     const updateRailVisibility = () => {
       if (!depthRail) return;
       const show = lenis.limit > 120;
       depthRail.style.opacity = show ? '1' : '0';
+      if (depthThumb) {
+        const trackHeight = depthThumb.parentElement?.offsetHeight || 128;
+        const thumbHeight = depthThumb.offsetHeight || 32;
+        maxThumbY = Math.max(0, trackHeight - thumbHeight);
+      }
     };
 
     updateRailVisibility();
     window.addEventListener('resize', updateRailVisibility, { passive: true });
 
     let smoothVel = 0;
+    let lastScroll = -1;
 
     const onTick = (time: number) => {
       lenis.raf(time * 1000);
 
-      // 1. Depth Rail progress update
+      const currentScroll = lenis.scroll;
+      const scrollChanged = Math.abs(currentScroll - lastScroll) > 0.05;
+      const rawVel = lenis.velocity || 0;
+      smoothVel += (rawVel - smoothVel) * 0.12;
+      if (Math.abs(smoothVel) < 0.02) smoothVel = 0;
+
+      // Skip DOM layout reads & transform writes when page is completely still
+      if (!scrollChanged && smoothVel === 0) return;
+      lastScroll = currentScroll;
+
+      // 1. Depth Rail progress update (cached travel distance, DOM text updated only on integer change)
       if (depthRail && lenis.limit > 120) {
         const progress = Math.max(0, Math.min(1, lenis.progress || 0));
         if (depthThumb) {
-          const trackHeight = depthThumb.parentElement?.offsetHeight || 128;
-          const thumbHeight = depthThumb.offsetHeight || 32;
-          const thumbY = progress * (trackHeight - thumbHeight);
+          const thumbY = progress * maxThumbY;
           depthThumb.style.transform = `translate3d(0, ${thumbY}px, 0)`;
         }
         if (depthPct) {
           const pct = Math.round(progress * 100);
-          depthPct.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
+          if (pct !== lastPct) {
+            lastPct = pct;
+            depthPct.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
+          }
         }
       }
 
       const vh = window.innerHeight;
 
       // 2. GPU Image Counter-Parallax (inside overflow-hidden frames)
-      if (parallaxEls.length > 0) {
+      if (parallaxEls.length > 0 && scrollChanged) {
         for (let i = 0; i < parallaxEls.length; i++) {
           const el = parallaxEls[i];
           const frame = el.parentElement;
@@ -106,7 +126,6 @@
 
       // 3. Subtle velocity float elasticity (media frames only, text stays razor-sharp)
       if (floatEls.length > 0) {
-        smoothVel += ((lenis.velocity || 0) - smoothVel) * 0.12;
         let floatY = Math.max(-6, Math.min(6, smoothVel * 0.16));
         if (Math.abs(floatY) < 0.05) floatY = 0;
 
