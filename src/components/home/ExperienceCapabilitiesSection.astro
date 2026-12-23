@@ -1,5 +1,6 @@
 ---
 import { PROFILE_DATA } from '../../data/profile';
+import { getTechIcon } from '../../data/techIcons';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props {
@@ -16,14 +17,29 @@ const capabilityGroups = [
   {
     title: isVi ? 'Kỹ thuật Full-Stack' : 'Engineering & Full-Stack',
     items: [skillById.get('languages'), skillById.get('frontend'), skillById.get('backend')].filter(Boolean),
+    chips: [
+      'TypeScript', 'JavaScript', 'Python', 'PHP',
+      'React', 'Next.js', 'Angular', 'Astro',
+      'Tailwind CSS', 'Bootstrap', 'Laravel', 'Redux',
+      'React Query', 'Node.js', 'Express', 'NestJS',
+      'FastAPI', 'Flask',
+    ],
   },
   {
     title: isVi ? 'AI & Hệ thống dữ liệu' : 'AI & Data Systems',
     items: [skillById.get('ai'), skillById.get('databases')].filter(Boolean),
+    chips: [
+      'Gemini', 'OpenAI', 'Claude', 'LangChain', 'n8n',
+      'PostgreSQL', 'MongoDB', 'MySQL', 'Firebase',
+    ],
   },
   {
     title: isVi ? 'Cloud, Thiết kế & Quy trình' : 'Cloud, Design & Workflow',
     items: [skillById.get('devops'), skillById.get('design'), skillById.get('soft_skills')].filter(Boolean),
+    chips: [
+      'Docker', 'GitHub Actions', 'Vercel', 'Nginx',
+      'Figma', 'Photoshop', 'Canva', 'FFmpeg',
+    ],
   },
 ];
 ---
@@ -83,7 +99,27 @@ const capabilityGroups = [
             <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
               {group.title}
             </h3>
-            <div class="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <div class="flex flex-wrap gap-2">
+              {group.chips.map((name) => {
+                const icon = getTechIcon(name);
+                return (
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900/[0.04] dark:bg-white/[0.06] text-slate-800 dark:text-slate-200 border border-black/5 dark:border-white/10 hover:border-blue-600/30 dark:hover:border-blue-400/30 transition-colors">
+                    {icon && (
+                      <img
+                        src={icon.src}
+                        alt=""
+                        width="14"
+                        height="14"
+                        loading="lazy"
+                        class={`w-3.5 h-3.5 shrink-0 object-contain ${icon.invertDark ? 'dark:invert' : ''}`}
+                      />
+                    )}
+                    <span>{name}</span>
+                  </span>
+                );
+              })}
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-black/5 dark:border-white/5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               {group.items.map((skill) => skill && (
                 <p>
                   <span class="font-semibold text-slate-800 dark:text-slate-200">
