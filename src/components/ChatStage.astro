@@ -191,8 +191,8 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                 class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2"
               >
                 <span
-                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-0.5"
-                  >🛠️ {isVi ? "Kỹ năng chuyên môn:" : "Technical Skills:"}</span
+                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-0.5 inline-flex items-center gap-1.5"
+                  ><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>{isVi ? "Kỹ năng chuyên môn:" : "Technical Skills:"}</span
                 >
                 <div
                   class="space-y-1.5 text-slate-700 dark:text-slate-300 flex-1 leading-relaxed text-xs sm:text-sm"
@@ -213,8 +213,8 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                 class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2"
               >
                 <span
-                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-0.5"
-                  >💼 {isVi ? "Kinh nghiệm làm việc:" : "Work Experience:"}</span
+                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-0.5 inline-flex items-center gap-1.5"
+                  ><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>{isVi ? "Kinh nghiệm làm việc:" : "Work Experience:"}</span
                 >
                 <div
                   class="space-y-1 text-slate-700 dark:text-slate-300 flex-1"
@@ -239,8 +239,8 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                 class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"
               >
                 <span
-                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0"
-                  >🎓 {isVi ? "Học vấn:" : "Education:"}</span
+                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 inline-flex items-center gap-1.5"
+                  ><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>{isVi ? "Học vấn:" : "Education:"}</span
                 >
                 <span class="text-slate-700 dark:text-slate-300">
                   <strong class="text-slate-900 dark:text-white font-medium"
@@ -258,8 +258,8 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                 class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2 pt-0.5"
               >
                 <span
-                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-1"
-                  >📜 {isVi ? "Chứng chỉ Google:" : "Certifications:"}</span
+                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 pt-1 inline-flex items-center gap-1.5"
+                  ><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>{isVi ? "Chứng chỉ Google:" : "Certifications:"}</span
                 >
                 <div class="space-y-2 flex-1 w-full">
                   {
@@ -289,7 +289,10 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                               : `Verify credential: ${cert.credentialId}`
                           }
                         >
-                          <span>✓ {isVi ? "Xác thực" : "Verify"}</span>
+                          <span class="inline-flex items-center gap-1">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                            {isVi ? "Xác thực" : "Verify"}
+                          </span>
                           <span>↗</span>
                         </a>
                       </div>
@@ -301,8 +304,8 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                 class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2"
               >
                 <span
-                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0"
-                  >✉️ {isVi ? "Email liên hệ:" : "Contact Email:"}</span
+                  class="font-semibold text-blue-600 dark:text-blue-400 min-w-[130px] flex-shrink-0 inline-flex items-center gap-1.5"
+                  ><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>{isVi ? "Email liên hệ:" : "Contact Email:"}</span
                 >
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
@@ -384,10 +387,16 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
           <button
             id="emoji-picker-toggle"
             type="button"
-            class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:text-blue-500 hover:bg-black/5 dark:hover:bg-white/5 transition-all text-lg cursor-pointer"
-            title="Send emoji reaction"
+            class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:text-blue-500 hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
+            title="Quick reaction"
+            aria-label="Quick reaction"
           >
-            ✨
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" x2="9.01" y1="9" y2="9" />
+              <line x1="15" x2="15.01" y1="9" y2="9" />
+            </svg>
           </button>
           <!-- Floating emoji menu -->
           <div
@@ -441,8 +450,8 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
         >
           <span class="hidden sm:inline">{t("chat.send")}</span>
           <span
-            class="send-arrow transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            >➤</span
+            class="send-arrow inline-flex transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            ><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg></span
           >
         </button>
       </form>
@@ -870,10 +879,10 @@ const initialTime = new Date().toLocaleTimeString("en-US", {
                 }
 
                 if (!receivedFirstToken) {
-                  createMsgBubble(`⚠️ ${errorMsg}`, false);
+                  createMsgBubble(`Error: ${errorMsg}`, false);
                 } else if (botBubble) {
                   botBubble.pulseEl?.remove();
-                  botBubble.contentEl.innerHTML += `<p class="mt-2 text-rose-500 font-medium text-xs">⚠️ ${escapeHtml(errorMsg)}</p>`;
+                  botBubble.contentEl.innerHTML += `<p class="mt-2 text-rose-500 font-medium text-xs inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>${escapeHtml(errorMsg)}</p>`;
                 }
 
                 cleanupStreamingState();

@@ -101,8 +101,8 @@ export const PROFILE_DATA: ProfileData = {
   linkedin: "https://linkedin.com/in/kinyias",
 
   welcomeIntro: {
-    vi: "Xin chào bạn! 👋 Mình là trợ lý ảo của Thái Tín Khang (@kinyias). Chào mừng bạn đến với portfolio của mình!",
-    en: "Hello there! 👋 I am the virtual assistant for Thái Tín Khang (@kinyias). Welcome to my portfolio!",
+    vi: "Xin chào bạn! Mình là trợ lý ảo của Thái Tín Khang (@kinyias). Chào mừng bạn đến với portfolio của mình!",
+    en: "Hello there! I am the virtual assistant for Thái Tín Khang (@kinyias). Welcome to my portfolio!",
   },
 
   overviewTitle: {
@@ -310,74 +310,74 @@ export const PROFILE_DATA: ProfileData = {
     vi: [
       {
         id: "projects",
-        label: "🚀 Dự án nổi bật",
+        label: "Dự án nổi bật",
         prompt: "Cho mình xem các dự án tiêu biểu của bạn",
       },
       {
         id: "certs",
-        label: "📜 Chứng chỉ Google",
+        label: "Chứng chỉ Google",
         prompt: "Cho mình biết chi tiết các chứng chỉ Google của bạn",
       },
       {
         id: "stack",
-        label: "🛠️ Kỹ nghệ & Tech Stack",
+        label: "Kỹ nghệ & Tech Stack",
         prompt: "Tech stack và kỹ năng chuyên môn của bạn gồm những gì?",
       },
       {
         id: "edu",
-        label: "🎓 Học vấn & STU",
+        label: "Học vấn & STU",
         prompt: "Cho mình biết thông tin về học vấn và bằng cấp của bạn",
       },
       {
         id: "contact",
-        label: "🤝 Hợp tác & Liên hệ",
+        label: "Hợp tác & Liên hệ",
         prompt: "Làm sao để liên hệ hợp tác làm dự án với bạn?",
       },
       {
         id: "performance",
-        label: "⚡ Tối ưu hiệu năng GSAP",
+        label: "Tối ưu hiệu năng GSAP",
         prompt: "Bạn tối ưu animation GSAP và 60fps như thế nào?",
       },
       {
         id: "joke",
-        label: "😄 Kể chuyện cười dev",
+        label: "Kể chuyện cười dev",
         prompt: "Kể cho mình nghe một mẩu chuyện cười lập trình",
       },
     ],
     en: [
       {
         id: "projects",
-        label: "🚀 Featured Projects",
+        label: "Featured Projects",
         prompt: "Show me your signature projects and works",
       },
       {
         id: "certs",
-        label: "📜 Google Certifications",
+        label: "Google Certifications",
         prompt: "Tell me about your Google Professional Certifications",
       },
       {
         id: "stack",
-        label: "🛠️ Core Tech Stack",
+        label: "Core Tech Stack",
         prompt: "What technologies and frameworks do you specialize in?",
       },
       {
         id: "edu",
-        label: "🎓 Education & Degree",
+        label: "Education & Degree",
         prompt: "Tell me about your education, degree, and university background",
       },
       {
         id: "contact",
-        label: "🤝 Collaboration & Hire",
+        label: "Collaboration & Hire",
         prompt: "How can we work together or get in touch?",
       },
       {
         id: "performance",
-        label: "⚡ 60FPS GSAP Secrets",
+        label: "60FPS GSAP Secrets",
         prompt: "How do you optimize GSAP animations for ultra performance?",
       },
       {
         id: "joke",
-        label: "😄 Tell a Dev Joke",
+        label: "Tell a Dev Joke",
         prompt: "Tell me a funny developer joke",
       },
     ],

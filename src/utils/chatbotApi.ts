@@ -257,8 +257,8 @@ function getOfflineFallbackReply(userText: string): string {
   // 3. Contact query
   if (lower.includes('liên hệ') || lower.includes('contact') || lower.includes('email') || lower.includes('hợp tác') || lower.includes('hire')) {
     return isVi
-      ? `Bạn có thể liên hệ trực tiếp với ${PROFILE_DATA.name} qua:\n- ✉️ **Email:** [${PROFILE_DATA.email}](mailto:${PROFILE_DATA.email})\n- 🐙 **GitHub:** [${PROFILE_DATA.github.replace('https://', '')}](${PROFILE_DATA.github})\n- 💼 **LinkedIn:** [${PROFILE_DATA.linkedin.replace('https://', '')}](${PROFILE_DATA.linkedin})\nThời gian phản hồi thông thường trong vòng 24 giờ làm việc.`
-      : `You can connect directly with ${PROFILE_DATA.name} via:\n- ✉️ **Email:** [${PROFILE_DATA.email}](mailto:${PROFILE_DATA.email})\n- 🐙 **GitHub:** [${PROFILE_DATA.github.replace('https://', '')}](${PROFILE_DATA.github})\n- 💼 **LinkedIn:** [${PROFILE_DATA.linkedin.replace('https://', '')}](${PROFILE_DATA.linkedin})\nUsual response turnaround is within 24 hours.`;
+      ? `Bạn có thể liên hệ trực tiếp với ${PROFILE_DATA.name} qua:\n- **Email:** [${PROFILE_DATA.email}](mailto:${PROFILE_DATA.email})\n- **GitHub:** [${PROFILE_DATA.github.replace('https://', '')}](${PROFILE_DATA.github})\n- **LinkedIn:** [${PROFILE_DATA.linkedin.replace('https://', '')}](${PROFILE_DATA.linkedin})\nThời gian phản hồi thông thường trong vòng 24 giờ làm việc.`
+      : `You can connect directly with ${PROFILE_DATA.name} via:\n- **Email:** [${PROFILE_DATA.email}](mailto:${PROFILE_DATA.email})\n- **GitHub:** [${PROFILE_DATA.github.replace('https://', '')}](${PROFILE_DATA.github})\n- **LinkedIn:** [${PROFILE_DATA.linkedin.replace('https://', '')}](${PROFILE_DATA.linkedin})\nUsual response turnaround is within 24 hours.`;
   }
 
   // 4. Projects query
