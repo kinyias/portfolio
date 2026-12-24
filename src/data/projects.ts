@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import replyEaseImg from '../assets/images/projects/reply-ease-ai.png';
 import paselSubImg from '../assets/images/projects/paselsub.png';
-import hyperflowImg from '../assets/images/projects/hyperflow.jpg';
+import findeskImg from '../assets/images/projects/findesk.jpg';
 import aiAgentImg from '../assets/images/projects/ai-orchestrator.jpg';
 import zenithImg from '../assets/images/projects/zenith-audio.jpg';
 import tkhangFashionImg from '../assets/images/projects/tkhang-fashion.png';
@@ -98,34 +98,37 @@ export const projectsData: ProjectItem[] = [
     }
   },
   {
-    id: 'hyperflow',
+    id: 'findesk',
     num: '03',
-    title: 'Apex HyperFlow',
-    category: 'Fintech & Streaming',
-    year: '2025',
+    title: 'FinDesk',
+    featured: true,
+    category: 'Fintech & LAN Desktop Suite',
+    year: '2026',
     tagline: {
-      en: 'Real-time Distributed Metrics Engine & High-Density Ledger',
-      vi: 'Công cụ giám sát phân tán thời gian thực & Sổ lệnh thị trường mật độ cao'
+      en: 'On-Premise LAN Accounting, POS & Inventory Management Suite',
+      vi: 'Phần mềm Kế toán, Bán hàng (POS) & Quản lý Kho Nội địa (LAN)'
     },
     description: {
-      en: 'Ultra-low-latency financial dashboard visualizing continuous tick-level market order books, imbalance order flow, and telemetry metrics rendered through canvas-accelerated charts.',
-      vi: 'Bảng điều khiển tài chính độ trễ siêu thấp trực quan hóa sổ lệnh thị trường theo thời gian thực, mất cân bằng dòng lệnh và chỉ số đo lường hiệu năng đồ họa canvas.'
+      en: 'On-premise Windows accounting, POS, inventory, and debt management suite built on a C# Hybrid React architecture (WPF + WebView2 + React + ASP.NET Core .NET 10 + PostgreSQL 16). Engineered for fast, high-density multi-workstation LAN operations with real-time SignalR sync, moving average cost calculation, and dual silent printing.',
+      vi: 'Ứng dụng kế toán bán hàng, quản lý kho và công nợ chạy nội địa (On-premise) trên Windows theo mô hình C# Hybrid React (WPF + WebView2 + React + ASP.NET Core .NET 10 + PostgreSQL 16). Tối ưu thao tác nhanh, mật độ dữ liệu cao cho đa máy trạm qua mạng LAN với đồng bộ SignalR thời gian thực, giá vốn bình quân gia quyền di động và in kép tách biệt.'
     },
-    image: hyperflowImg,
-    tags: ['TypeScript', 'WebSocket', 'Canvas API', 'TailwindCSS', 'GSAP Core'],
-    metrics: '9.5k msgs/sec • 0.84ms Latency',
-    demoUrl: 'https://github.com/kinyias',
-    githubUrl: 'https://github.com/kinyias',
+    image: findeskImg,
+    tags: ['C# .NET 10', 'WPF WebView2', 'React', 'TypeScript', 'PostgreSQL 16', 'SignalR', 'EF Core 10'],
+    metrics: 'Multi-Workstation LAN • SignalR Sync',
+    demoUrl: 'https://github.com/kinyias/FinDesk',
+    githubUrl: 'https://github.com/kinyias/FinDesk',
     highlights: {
       en: [
-        'Dual-buffered Canvas renderer avoiding DOM layout thrashing',
-        'Binary WebSocket framing with Protobuf decompression',
-        'Interactive micro-sparklines with GSAP tween interpolation'
+        'Real-time multi-workstation LAN sync via SignalR with ASP.NET Core Windows Service and PostgreSQL 16',
+        'Moving Average Cost (MAC) engine with RecalculateCostEngine for backdated invoice edits and cancellations',
+        'High-speed POS with ProductId concurrency locking and WebView2 silent dual printing (Delivery Note & Sales Invoice)',
+        'JWT + Argon2 RBAC (Admin, Accountant, SalesStaff), audit logging, Excel reports (ClosedXML), and 1-click pg_dump/pg_restore backup'
       ],
       vi: [
-        'Cơ chế vẽ Canvas bộ đệm đôi loại bỏ hiện tượng giật giật DOM',
-        'Đóng gói WebSocket nhị phân kết hợp giải nén Protobuf',
-        'Đồ thị micro-sparkline tương tác mượt mà với nội suy GSAP'
+        'Vận hành đa máy trạm mạng LAN thời gian thực qua SignalR cùng ASP.NET Core Windows Service và PostgreSQL 16',
+        'Tự động tính giá vốn bình quân gia quyền di động (MAC) kèm RecalculateCostEngine khi sửa/hủy chứng từ lùi ngày',
+        'Bán hàng POS tốc độ cao với khóa đồng thời theo ProductId và in kép im lặng qua WebView2 (Phiếu giao hàng & Hóa đơn bán hàng)',
+        'Phân quyền JWT + Argon2 (Admin, Accountant, SalesStaff), Audit Log, báo cáo Excel (ClosedXML) và sao lưu/khôi phục 1-click'
       ]
     }
   },
