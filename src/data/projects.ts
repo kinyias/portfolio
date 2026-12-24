@@ -5,6 +5,19 @@ import findeskImg from '../assets/images/projects/findesk.jpg';
 import aiAgentImg from '../assets/images/projects/ai-orchestrator.jpg';
 import zenithImg from '../assets/images/projects/zenith-audio.jpg';
 import tkhangFashionImg from '../assets/images/projects/tkhang-fashion.png';
+import replyEaseWebm from '../assets/images/projects/reply-ease-ai.webm';
+import replyEaseMp4 from '../assets/images/projects/reply-ease-ai.mp4';
+import paselSubWebm from '../assets/images/projects/paselsub.webm';
+import paselSubMp4 from '../assets/images/projects/paselsub.mp4';
+import findeskWebm from '../assets/images/projects/findesk.webm';
+import findeskMp4 from '../assets/images/projects/findesk.mp4';
+import tkhangFashionWebm from '../assets/images/projects/tkhang-fashion.webm';
+import tkhangFashionMp4 from '../assets/images/projects/tkhang-fashion.mp4';
+
+export interface ProjectVideo {
+  webm?: string;
+  mp4?: string;
+}
 
 export interface ProjectItem {
   id: string;
@@ -15,6 +28,7 @@ export interface ProjectItem {
   tagline: { en: string; vi: string };
   description: { en: string; vi: string };
   image: ImageMetadata;
+  previewVideo?: ProjectVideo;
   tags: string[];
   metrics: string;
   featured?: boolean;
@@ -43,6 +57,10 @@ export const projectsData: ProjectItem[] = [
       vi: 'Nền tảng SaaS kết hợp Google Gemini, hệ thống RAG đa định dạng với Pinecone, WebSockets thời gian thực và widget nhúng tự động hóa tư vấn bán hàng 24/7, sàng lọc khách hàng tiềm năng và chuyển giao tư vấn viên tức thì.'
     },
     image: replyEaseImg,
+    previewVideo: {
+      webm: replyEaseWebm,
+      mp4: replyEaseMp4,
+    },
     tags: ['FastAPI', 'Next.js 16', 'Google Gemini', 'Pinecone RAG', 'WebSockets', 'PostgreSQL'],
     metrics: 'Sub-second RAG • Real-time WebSockets',
     demoUrl: 'https://reply-ease-ai.vercel.app/',
@@ -78,6 +96,10 @@ export const projectsData: ProjectItem[] = [
       vi: 'Ứng dụng desktop/web xây dựng bằng Python FastAPI và React 19 tự động hóa toàn bộ quy trình làm phụ đề và lồng tiếng video: ASR đa nguồn & quét phụ đề cứng OCR, phân tách người nói, dịch thuật AI theo ngữ cảnh, tạo giọng đọc TTS khớp timing và xuất video bằng FFmpeg.'
     },
     image: paselSubImg,
+    previewVideo: {
+      webm: paselSubWebm,
+      mp4: paselSubMp4,
+    },
     tags: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'FFmpeg', 'Whisper ASR', 'Tailwind 4'],
     metrics: 'Multi-Engine ASR/TTS • Real-time WebSocket',
     demoUrl: 'https://github.com/kinyias/PaselSub',
@@ -113,6 +135,10 @@ export const projectsData: ProjectItem[] = [
       vi: 'Ứng dụng kế toán bán hàng, quản lý kho và công nợ chạy nội địa (On-premise) trên Windows theo mô hình C# Hybrid React (WPF + WebView2 + React + ASP.NET Core .NET 10 + PostgreSQL 16). Tối ưu thao tác nhanh, mật độ dữ liệu cao cho đa máy trạm qua mạng LAN với đồng bộ SignalR thời gian thực, giá vốn bình quân gia quyền di động và in kép tách biệt.'
     },
     image: findeskImg,
+    previewVideo: {
+      webm: findeskWebm,
+      mp4: findeskMp4,
+    },
     tags: ['C# .NET 10', 'WPF WebView2', 'React', 'TypeScript', 'PostgreSQL 16', 'SignalR', 'EF Core 10'],
     metrics: 'Multi-Workstation LAN • SignalR Sync',
     demoUrl: 'https://github.com/kinyias/FinDesk',
@@ -212,6 +238,10 @@ export const projectsData: ProjectItem[] = [
       vi: 'Website thương mại điện tử chuyên bán thời trang nam được xây dựng bằng Next.js 15 App Router, PostgreSQL và Gemini AI. Cung cấp tìm kiếm ngữ nghĩa theo từ đồng nghĩa, thanh toán đa cổng (COD, VNPay, MoMo), AI gợi ý chọn size và trang quản trị phân tích số liệu.'
     },
     image: tkhangFashionImg,
+    previewVideo: {
+      webm: tkhangFashionWebm,
+      mp4: tkhangFashionMp4,
+    },
     tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Gemini AI', 'Zustand', 'Shadcn/ui'],
     metrics: 'Next.js 15 App Router • Gemini AI • Multi-Payment',
     demoUrl: 'https://tkhang-fashion.vercel.app/',

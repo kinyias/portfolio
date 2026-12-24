@@ -60,6 +60,18 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
                 class="card-img-parallax absolute inset-y-0 -left-[8%] w-[116%] max-w-none h-full object-cover object-center select-none pointer-events-none will-change-transform"
                 loading="eager"
               />
+              {project.previewVideo && (
+                <video
+                  class="card-video-preview absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out select-none pointer-events-none"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                  data-webm={project.previewVideo.webm}
+                  data-mp4={project.previewVideo.mp4}
+                />
+              )}
               <div class="card-glare absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-500 ease-out"></div>
             </div>
 
@@ -295,6 +307,14 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
           <!-- Clean Primary Media Showcase (no overlaid pills) -->
           <div class="modal-hero-media relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 shadow-lg bg-slate-200 dark:bg-slate-900">
             <img class="modal-image w-full h-full object-cover will-change-transform scale-105" src="" alt="Project Showcase" />
+            <video
+              class="modal-video absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out pointer-events-none will-change-transform scale-105"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-hidden="true"
+            />
           </div>
 
           <!-- Key Highlights -->
@@ -628,6 +648,7 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
     const modalProgressThumb = root.querySelector('.modal-progress-thumb') as HTMLElement;
     const modalDepthPercent = root.querySelector('.modal-depth-percent') as HTMLElement;
     const modalHeroImg = root.querySelector('.modal-hero-media img') as HTMLImageElement;
+    const modalHeroVideo = root.querySelector('.modal-hero-media .modal-video') as HTMLVideoElement | null;
     const btnCloseModal = root.querySelector('.btn-close-modal') as HTMLButtonElement;
     const modalNextBox = root.querySelector('.modal-next-project') as HTMLElement;
     const modalNextTitle = root.querySelector('.modal-next-title') as HTMLElement;
@@ -767,6 +788,9 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
 
         if (modalHeroImg) {
           modalHeroImg.style.transform = `translate3d(0, ${clampedModalY * 0.15}px, 0) scale(1.06)`;
+        }
+        if (modalHeroVideo) {
+          modalHeroVideo.style.transform = `translate3d(0, ${clampedModalY * 0.15}px, 0) scale(1.06)`;
         }
 
         if (modalMaxScroll > 0) {
@@ -1078,12 +1102,136 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
     };
     window.addEventListener('keydown', onKeyDown);
 
+    let activeSliderVideo: HTMLVideoElement | null = null;
+
+    function hydrateVideoSources(video: HTMLVideoElement, webm?: string, mp4?: string) {
+      if (video.dataset.hydrated === 'true') return;
+      video.dataset.hydrated = 'true';
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      if (webm) {
+        const src = document.createElement('source');
+        src.src = webm;
+        src.type = 'video/webm';
+        video.appendChild(src);
+      }
+      if (mp4) {
+        const src = document.createElement('source');
+        src.src = mp4;
+        src.type = 'video/mp4';
+        video.appendChild(src);
+      }
+
+      video.addEventListener('playing', () => {
+        if (activeSliderVideo === video && !isModalOpen) {
+          video.classList.remove('opacity-0');
+          video.classList.add('opacity-100');
+        }
+      });
+
+      video.load();
+    }
+
+    function playSliderCardVideo(item: HTMLElement) {
+      if (isModalOpen) return;
+      const video = item.querySelector<HTMLVideoElement>('.card-video-preview');
+      if (!video) return;
+
+      if (activeSliderVideo && activeSliderVideo !== video) {
+        activeSliderVideo.pause();
+        activeSliderVideo.classList.remove('opacity-100');
+        activeSliderVideo.classList.add('opacity-0');
+      }
+
+      activeSliderVideo = video;
+      hydrateVideoSources(video, video.dataset.webm, video.dataset.mp4);
+      video.muted = true;
+
+      if (video.readyState >= 2) {
+        video.classList.remove('opacity-0');
+        video.classList.add('opacity-100');
+      }
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+
+    function pauseSliderCardVideo(item?: HTMLElement) {
+      const video = item
+        ? item.querySelector<HTMLVideoElement>('.card-video-preview')
+        : activeSliderVideo;
+      if (!video) return;
+
+      video.pause();
+      video.classList.remove('opacity-100');
+      video.classList.add('opacity-0');
+      if (activeSliderVideo === video) activeSliderVideo = null;
+    }
+
+    function stopModalVideo() {
+      if (!modalHeroVideo) return;
+      modalHeroVideo.pause();
+      modalHeroVideo.classList.remove('opacity-100');
+      modalHeroVideo.classList.add('opacity-0');
+    }
+
+    function setModalVideo(previewVideo?: { webm?: string; mp4?: string }) {
+      if (!modalHeroVideo) return;
+      stopModalVideo();
+      modalHeroVideo.innerHTML = '';
+
+      if (!previewVideo) {
+        modalHeroVideo.removeAttribute('src');
+        modalHeroVideo.load();
+        return;
+      }
+
+      modalHeroVideo.muted = true;
+      modalHeroVideo.defaultMuted = true;
+      modalHeroVideo.playsInline = true;
+
+      if (previewVideo.webm) {
+        const src = document.createElement('source');
+        src.src = previewVideo.webm;
+        src.type = 'video/webm';
+        modalHeroVideo.appendChild(src);
+      }
+      if (previewVideo.mp4) {
+        const src = document.createElement('source');
+        src.src = previewVideo.mp4;
+        src.type = 'video/mp4';
+        modalHeroVideo.appendChild(src);
+      }
+
+      modalHeroVideo.load();
+      modalHeroVideo.addEventListener(
+        'playing',
+        () => {
+          if (isModalOpen) {
+            modalHeroVideo.classList.remove('opacity-0');
+            modalHeroVideo.classList.add('opacity-100');
+          }
+        },
+        { once: true },
+      );
+
+      const playPromise = modalHeroVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+
     items.forEach((item) => {
       const glare = item.querySelector('.card-glare') as HTMLElement;
 
       item.addEventListener('mouseenter', () => {
         isHoveringCard = true;
         hoveredItem = item;
+        playSliderCardVideo(item);
         if (!isModalOpen) {
           if (cursorText) cursorText.textContent = 'VIEW';
           cursorLayer?.classList.add('is-labeled', 'is-view');
@@ -1096,6 +1244,7 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
           hoveredItem = null;
           isHoveringCard = false;
         }
+        pauseSliderCardVideo(item);
         if (!isModalOpen) {
           if (cursorText) cursorText.textContent = 'DRAG';
           cursorLayer?.classList.remove('is-view');
@@ -1157,6 +1306,7 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
         modalHeroImg.src = proj.image.src || proj.image;
         modalHeroImg.alt = proj.title;
       }
+      setModalVideo(proj.previewVideo);
 
       const tagsHtml = proj.tags
         .map(
@@ -1186,11 +1336,15 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
     }
 
     function openModal(projectId: string, syncUrl = true) {
-      if (!modalBackdrop || !populateModalData(projectId)) return;
+      pauseSliderCardVideo();
+      isModalOpen = true;
+      if (!modalBackdrop || !populateModalData(projectId)) {
+        isModalOpen = false;
+        return;
+      }
 
       if (syncUrl) updateUrlProjectParam(projectId);
 
-      isModalOpen = true;
       modalTargetY = 0;
       modalCurrentY = 0;
       if (modalScrollTrack) modalScrollTrack.style.transform = 'translate3d(0, 0, 0)';
@@ -1213,7 +1367,7 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
           '-=0.18'
         )
         .fromTo(
-          modalHeroImg,
+          [modalHeroImg, modalHeroVideo].filter(Boolean),
           { scale: 1.15 },
           { scale: 1.06, duration: 0.65, ease: 'power2.out' },
           '-=0.3'
@@ -1223,6 +1377,7 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
     function closeModal() {
       if (!modalBackdrop || !isModalOpen) return;
       isModalOpen = false;
+      stopModalVideo();
       updateUrlProjectParam(null);
 
       const tl = gsap.timeline({
@@ -1298,6 +1453,8 @@ const slides = [...projectsData, ...projectsData, ...projectsData];
       'astro:before-swap',
       () => {
         cancelAnimationFrame(rafId);
+        pauseSliderCardVideo();
+        stopModalVideo();
         window.removeEventListener('wheel', onWheel);
         window.removeEventListener('keydown', onKeyDown);
         stage.removeEventListener('pointerdown', onPointerDown);

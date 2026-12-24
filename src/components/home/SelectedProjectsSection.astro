@@ -37,7 +37,7 @@ const secondaryProjects = featuredProjects.slice(1, 3);
         data-cursor="VIEW"
         class="project-media-frame relative z-10 lg:col-span-7 block rounded-xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-900 border border-black/5 dark:border-white/10 will-change-transform"
       >
-        <div class="project-media-zoom w-full h-full">
+        <div class="project-media-zoom relative w-full h-full">
           <Image
             src={leadProject.image}
             alt={leadProject.title}
@@ -47,6 +47,18 @@ const secondaryProjects = featuredProjects.slice(1, 3);
             data-scroll-parallax="8"
             class="w-full h-full object-cover will-change-transform"
           />
+          {leadProject.previewVideo && (
+            <video
+              class="project-preview-video absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out pointer-events-none"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-hidden="true"
+              data-webm={leadProject.previewVideo.webm}
+              data-mp4={leadProject.previewVideo.mp4}
+            />
+          )}
         </div>
         <span class="project-media-sheen" aria-hidden="true"></span>
       </a>
@@ -132,7 +144,7 @@ const secondaryProjects = featuredProjects.slice(1, 3);
             data-cursor="VIEW"
             class="project-media-frame relative z-10 block rounded-xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-900 border border-black/5 dark:border-white/10 mb-5 will-change-transform"
           >
-            <div class="project-media-zoom w-full h-full">
+            <div class="project-media-zoom relative w-full h-full">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -142,6 +154,18 @@ const secondaryProjects = featuredProjects.slice(1, 3);
                 data-scroll-parallax="8"
                 class="w-full h-full object-cover will-change-transform"
               />
+              {project.previewVideo && (
+                <video
+                  class="project-preview-video absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-out pointer-events-none"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                  data-webm={project.previewVideo.webm}
+                  data-mp4={project.previewVideo.mp4}
+                />
+              )}
             </div>
             <span class="project-media-sheen" aria-hidden="true"></span>
           </a>
@@ -353,6 +377,12 @@ const secondaryProjects = featuredProjects.slice(1, 3);
 </style>
 
 <script>
+  declare global {
+    interface Window {
+      __homeProjectVideoCleanup?: (() => void) | null;
+    }
+  }
+
   function initProjectCardSpotlight() {
     const cards = document.querySelectorAll<HTMLElement>('.project-card');
     cards.forEach((card) => {
@@ -373,6 +403,171 @@ const secondaryProjects = featuredProjects.slice(1, 3);
     });
   }
 
-  initProjectCardSpotlight();
-  document.addEventListener('astro:page-load', initProjectCardSpotlight);
+  function initProjectPreviewVideos() {
+    if (window.__homeProjectVideoCleanup) {
+      window.__homeProjectVideoCleanup();
+      window.__homeProjectVideoCleanup = null;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#selected-projects .project-card')).filter(
+      (card) => Boolean(card.querySelector('.project-preview-video')),
+    );
+    if (cards.length === 0) return;
+
+    const visibleRatios = new Map<HTMLElement, number>();
+    let hoveredCard: HTMLElement | null = null;
+    let activeCard: HTMLElement | null = null;
+
+    const showVideo = (video: HTMLVideoElement) => {
+      video.classList.remove('opacity-0');
+      video.classList.add('opacity-100');
+    };
+
+    const hideVideo = (video: HTMLVideoElement) => {
+      video.classList.remove('opacity-100');
+      video.classList.add('opacity-0');
+    };
+
+    const hydrateSources = (video: HTMLVideoElement, card: HTMLElement) => {
+      if (video.dataset.hydrated === 'true') return;
+      video.dataset.hydrated = 'true';
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      const webm = video.dataset.webm;
+      const mp4 = video.dataset.mp4;
+
+      if (webm) {
+        const src = document.createElement('source');
+        src.src = webm;
+        src.type = 'video/webm';
+        video.appendChild(src);
+      }
+      if (mp4) {
+        const src = document.createElement('source');
+        src.src = mp4;
+        src.type = 'video/mp4';
+        video.appendChild(src);
+      }
+
+      video.addEventListener('playing', () => {
+        if (activeCard === card) showVideo(video);
+      });
+
+      video.load();
+    };
+
+    const playCard = (card: HTMLElement) => {
+      const video = card.querySelector<HTMLVideoElement>('.project-preview-video');
+      if (!video) return;
+
+      hydrateSources(video, card);
+      video.muted = true;
+
+      if (video.readyState >= 2) {
+        showVideo(video);
+      }
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    };
+
+    const pauseCard = (card: HTMLElement) => {
+      const video = card.querySelector<HTMLVideoElement>('.project-preview-video');
+      if (!video) return;
+      video.pause();
+      hideVideo(video);
+    };
+
+    const syncPlayback = () => {
+      if (document.hidden) {
+        if (activeCard) {
+          pauseCard(activeCard);
+          activeCard = null;
+        }
+        return;
+      }
+
+      // Explicit hover always plays; passive in-view autoplay respects prefers-reduced-motion
+      let nextCard: HTMLElement | null = hoveredCard;
+
+      if (!nextCard && !prefersReducedMotion) {
+        let bestCard: HTMLElement | null = null;
+        let bestRatio = 0;
+        for (const card of cards) {
+          const ratio = visibleRatios.get(card) || 0;
+          if (ratio >= 0.6 && ratio > bestRatio) {
+            bestRatio = ratio;
+            bestCard = card;
+          }
+        }
+        nextCard = bestCard;
+      }
+
+      if (nextCard === activeCard) return;
+
+      if (activeCard) pauseCard(activeCard);
+      activeCard = nextCard;
+      if (activeCard) playCard(activeCard);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleRatios.set(entry.target as HTMLElement, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        syncPlayback();
+      },
+      { threshold: [0, 0.4, 0.6, 0.85] },
+    );
+
+    const listeners: Array<() => void> = [];
+
+    cards.forEach((card) => {
+      observer.observe(card);
+
+      const onEnter = () => {
+        hoveredCard = card;
+        syncPlayback();
+      };
+      const onLeave = () => {
+        if (hoveredCard === card) hoveredCard = null;
+        syncPlayback();
+      };
+
+      card.addEventListener('mouseenter', onEnter);
+      card.addEventListener('mouseleave', onLeave);
+      listeners.push(() => {
+        card.removeEventListener('mouseenter', onEnter);
+        card.removeEventListener('mouseleave', onLeave);
+      });
+    });
+
+    const onVisibilityChange = () => syncPlayback();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const cleanup = () => {
+      observer.disconnect();
+      listeners.forEach((fn) => fn());
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (activeCard) pauseCard(activeCard);
+      activeCard = null;
+      hoveredCard = null;
+    };
+
+    window.__homeProjectVideoCleanup = cleanup;
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+  }
+
+  function initSelectedProjects() {
+    initProjectCardSpotlight();
+    initProjectPreviewVideos();
+  }
+
+  initSelectedProjects();
+  document.addEventListener('astro:page-load', initSelectedProjects);
 </script>
