@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 import replyEaseImg from '../assets/images/projects/reply-ease-ai.png';
 import paselSubImg from '../assets/images/projects/paselsub.png';
 import findeskImg from '../assets/images/projects/findesk.jpg';
-import aiAgentImg from '../assets/images/projects/ai-orchestrator.jpg';
+import mendatrixImg from '../assets/images/projects/mendatrix.png';
 import zenithImg from '../assets/images/projects/zenith-audio.jpg';
 import tkhangFashionImg from '../assets/images/projects/tkhang-fashion.png';
 import replyEaseWebm from '../assets/images/projects/reply-ease-ai.webm';
@@ -11,6 +11,8 @@ import paselSubWebm from '../assets/images/projects/paselsub.webm';
 import paselSubMp4 from '../assets/images/projects/paselsub.mp4';
 import findeskWebm from '../assets/images/projects/findesk.webm';
 import findeskMp4 from '../assets/images/projects/findesk.mp4';
+import mendatrixWebm from '../assets/images/projects/mendatrix.webm';
+import mendatrixMp4 from '../assets/images/projects/mendatrix.mp4';
 import tkhangFashionWebm from '../assets/images/projects/tkhang-fashion.webm';
 import tkhangFashionMp4 from '../assets/images/projects/tkhang-fashion.mp4';
 
@@ -159,34 +161,41 @@ export const projectsData: ProjectItem[] = [
     }
   },
   {
-    id: 'ai-orchestrator',
+    id: 'mendatrix',
     num: '04',
-    title: 'Aurora Multi-Agent AI',
-    category: 'Agentic AI Platform',
+    title: 'Mendatrix',
+    featured: true,
+    category: 'Enterprise ITSM & ITAM',
     year: '2026',
     tagline: {
-      en: 'Autonomous Agent Orchestration Canvas & Visual Graph Automation',
-      vi: 'Không gian điều phối AI tự hành & Đồ thị trực quan hóa quy trình'
+      en: 'Enterprise ITIL Helpdesk, CMDB Asset Tracking & Local-First AI Triage',
+      vi: 'Hệ thống Helpdesk ITIL Doanh nghiệp, Quản lý Tài sản CMDB & AI Triage Nội bộ'
     },
     description: {
-      en: 'Next-generation canvas orchestrator enabling collaborative AI agents to perform automated git monitoring, security auditing, unit test generation, and seamless production deployments.',
-      vi: 'Giao diện điều phối thế hệ mới cho phép các tác tử AI cộng tác tự động giám sát mã nguồn, kiểm tra an ninh, viết kiểm thử tự động và triển khai sản phẩm an toàn.'
+      en: 'On-premise multi-tenant ITSM & ITAM platform built with Next.js 16, FastAPI, and PostgreSQL RLS. Unifies multi-tenant ticketing, business-hour SLA orchestration, CMDB hardware asset tracking, and local-first AI triage backed by Procrastinate queues and 1024-dimension bge-m3 embeddings.',
+      vi: 'Nền tảng ITSM & ITAM đa khách thuê (multi-tenant) chạy nội địa xây dựng với Next.js 16, FastAPI và PostgreSQL RLS. Tích hợp hệ thống ticket, điều phối SLA theo giờ hành chính, quản lý tài sản phần cứng CMDB và phân loại ticket bằng AI nội bộ (local-first) với hàng đợi Procrastinate cùng vector nhúng bge-m3 1024 chiều.'
     },
-    image: aiAgentImg,
-    tags: ['React', 'LangChain', 'GSAP Timeline', 'FastAPI', 'TailwindCSS'],
-    metrics: '14 Active Agents • Parallel Orchestration',
-    demoUrl: 'https://github.com/kinyias',
-    githubUrl: 'https://github.com/kinyias',
+    image: mendatrixImg,
+    previewVideo: {
+      webm: mendatrixWebm,
+      mp4: mendatrixMp4,
+    },
+    tags: ['Next.js 16', 'FastAPI', 'PostgreSQL RLS', 'Local-First AI', 'bge-m3', 'Procrastinate'],
+    metrics: 'Multi-Tenant RLS • Local-First AI Triage',
+    demoUrl: 'https://github.com/kinyias/mendatrix',
+    githubUrl: 'https://github.com/kinyias/mendatrix',
     highlights: {
       en: [
-        'Self-healing pipeline execution with visual step fallback graphs',
-        'Dynamic Bezier glow wires connecting active communicating agents',
-        'Sub-second telemetry logging with semantic log filtering'
+        'Three role-oriented workspaces on one shared core: End-User Portal, 3-Column Agent Workspace, and Admin Console',
+        'Multi-tenant isolation enforced at both the API and database layers via PostgreSQL Row-Level Security (RLS)',
+        'Incident intake across portal and email with live business-hour SLA countdowns and CMDB hardware asset linking',
+        'Local-first AI triage and routing powered by Procrastinate queues and 1024-dimension bge-m3 embeddings'
       ],
       vi: [
-        'Khả năng tự phục hồi pipeline khi gặp lỗi với biểu đồ nhánh dự phòng',
-        'Dây liên kết Bezier phát sáng phản ánh lưu lượng dữ liệu trao đổi giữa tác tử',
-        'Nhật ký vi mô thời gian thực với bộ lọc ngữ nghĩa thông minh'
+        'Ba không gian làm việc theo vai trò trên cùng một lõi: Cổng người dùng cuối, Không gian Agent 3 cột và Bảng điều khiển Admin',
+        'Cô lập dữ liệu đa khách thuê nghiêm ngặt ở cả tầng API và cơ sở dữ liệu bằng PostgreSQL Row-Level Security (RLS)',
+        'Tiếp nhận sự cố qua cổng thông tin và email với đếm ngược SLA theo giờ hành chính và liên kết tài sản phần cứng CMDB',
+        'Phân loại và định tuyến ticket bằng AI nội bộ dựa trên hàng đợi Procrastinate và vector nhúng bge-m3 1024 chiều'
       ]
     }
   },
