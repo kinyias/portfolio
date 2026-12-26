@@ -5,6 +5,7 @@ import BinaryBackground from '../components/BinaryBackground.astro';
 import LiveChatWidget from '../components/LiveChatWidget.astro';
 import SmoothScroll from '../components/SmoothScroll.astro';
 import BinaryCursor from '../components/BinaryCursor.astro';
+import Analytics from '../components/Analytics.astro';
 import { getLangFromUrl, type Lang } from '../i18n/utils';
 import type { BlogAlternate } from '../utils/blogApi';
 import '../styles/global.css';
@@ -64,6 +65,8 @@ if (alternate && alternate.slug) {
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <Analytics />
 
     <!-- Anti-FOUC Theme Script -->
     <script is:inline>
