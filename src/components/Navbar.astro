@@ -21,17 +21,19 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 const cleanPath = getCleanPath(Astro.url);
 
+const isHome = cleanPath === '/';
+const sectionAnchor = (id: string) => (isHome ? `#${id}` : `${translatePath('/')}#${id}`);
+
 const navItems = [
-  { href: translatePath('/'), label: t('nav.home'), key: '/' },
-  { href: translatePath('/projects'), label: t('nav.projects'), key: '/projects' },
-  // { href: translatePath('/blog'), label: t('nav.blog'), key: '/blog' },
-  { href: translatePath('/chat'), label: 'Chat', key: '/chat' },
+  { href: sectionAnchor('selected-projects'), label: t('nav.projects'), sectionId: 'selected-projects' },
+  { href: sectionAnchor('experience'), label: t('nav.experience'), sectionId: 'experience' },
+  { href: sectionAnchor('latest-writing'), label: t('nav.writing'), sectionId: 'latest-writing' },
+  { href: sectionAnchor('contact'), label: t('nav.contact'), sectionId: 'contact' },
 ];
 
-function isActive(key: string): boolean {
-  if (key === '/') return cleanPath === '/';
-  return cleanPath === key || cleanPath.startsWith(`${key}/`);
-}
+const inactiveLinkClass =
+  'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5';
+const inactiveMobileLinkClass = 'text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5';
 ---
 
 <header
@@ -55,22 +57,16 @@ function isActive(key: string): boolean {
 
     <!-- Desktop Single-Line Navigation -->
     <nav class="hidden sm:flex items-center gap-1" aria-label="Main navigation">
-      {navItems.map((item) => {
-        const active = isActive(item.key);
-        return (
-          <a
-            href={item.href}
-            aria-current={active ? 'page' : undefined}
-            class={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
-              active
-                ? 'bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 font-semibold'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
-            }`}
-          >
-            {item.label}
-          </a>
-        );
-      })}
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          data-nav-section={item.sectionId}
+          data-nav-variant="desktop"
+          class={`nav-section-link px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors duration-200 ${inactiveLinkClass}`}
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     <!-- Utility Controls -->
@@ -106,22 +102,16 @@ function isActive(key: string): boolean {
     class="mobile-nav-panel hidden sm:hidden pointer-events-auto mx-auto mt-2 max-w-[1100px] p-2 rounded-2xl border border-black/10 dark:border-white/10 shadow-xl flex-col gap-1"
     aria-label="Mobile navigation"
   >
-    {navItems.map((item) => {
-      const active = isActive(item.key);
-      return (
-        <a
-          href={item.href}
-          aria-current={active ? 'page' : undefined}
-          class={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-            active
-              ? 'bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 font-semibold'
-              : 'text-slate-700 dark:text-slate-200 hover:bg-black/5 dark:hover:bg-white/5'
-          }`}
-        >
-          {item.label}
-        </a>
-      );
-    })}
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        data-nav-section={item.sectionId}
+        data-nav-variant="mobile"
+        class={`nav-section-link block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${inactiveMobileLinkClass}`}
+      >
+        {item.label}
+      </a>
+    ))}
   </nav>
 </header>
 
@@ -181,6 +171,10 @@ function isActive(key: string): boolean {
         setOpen(!isOpen);
       });
 
+      panel.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
       document.addEventListener('click', (e) => {
         if (!header.contains(e.target as Node)) {
           setOpen(false);
@@ -191,6 +185,76 @@ function isActive(key: string): boolean {
         if (e.key === 'Escape') setOpen(false);
       });
     });
+
+    initScrollSpy();
+  }
+
+  const ACTIVE_CLASSES = ['bg-blue-600/10', 'text-blue-700', 'dark:bg-blue-400/15', 'dark:text-blue-300', 'font-semibold'];
+  const DESKTOP_INACTIVE = ['text-slate-600', 'dark:text-slate-300', 'hover:text-slate-900', 'dark:hover:text-white', 'hover:bg-black/5', 'dark:hover:bg-white/5', 'font-medium'];
+  const MOBILE_INACTIVE = ['text-slate-700', 'dark:text-slate-200', 'hover:bg-black/5', 'dark:hover:bg-white/5', 'font-medium'];
+
+  function initScrollSpy() {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-section-link[data-nav-section]'));
+    if (links.length === 0) return;
+
+    const sectionIds = [...new Set(links.map((l) => l.dataset.navSection).filter(Boolean) as string[])];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const setActiveSection = (activeId: string | null) => {
+      links.forEach((link) => {
+        const isMatch = activeId !== null && link.dataset.navSection === activeId;
+        const inactive = link.dataset.navVariant === 'mobile' ? MOBILE_INACTIVE : DESKTOP_INACTIVE;
+
+        if (isMatch) {
+          link.classList.remove(...inactive);
+          link.classList.add(...ACTIVE_CLASSES);
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.classList.remove(...ACTIVE_CLASSES);
+          link.classList.add(...inactive);
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const visibleSections = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = (entry.target as HTMLElement).id;
+          if (entry.isIntersecting) {
+            visibleSections.set(id, entry.intersectionRatio);
+          } else {
+            visibleSections.delete(id);
+          }
+        });
+
+        if (visibleSections.size === 0) {
+          if (window.scrollY < 160) setActiveSection(null);
+          return;
+        }
+
+        // Prefer the section closest to the top of the viewport among visible ones
+        const activeId = sections
+          .filter((sec) => visibleSections.has(sec.id))
+          .sort((a, b) => Math.abs(a.getBoundingClientRect().top - 120) - Math.abs(b.getBoundingClientRect().top - 120))[0]?.id ?? null;
+
+        setActiveSection(activeId);
+      },
+      {
+        rootMargin: '-18% 0px -55% 0px',
+        threshold: [0, 0.15, 0.35, 0.6],
+      },
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    const cleanup = () => observer.disconnect();
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
   }
 
   initNavbar();
